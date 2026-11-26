@@ -14,6 +14,8 @@ export function createStudioPipeline(renderer: THREE.WebGLRenderer, scene: THREE
   ao.minDistance = 0.0008
   ao.maxDistance = 0.035
   const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.0000015, maxblur: 0.0004 })
+  // Keep the blur kernel's averaged alpha so the CSS studio backdrop shows through.
+  bokeh.materialBokeh.fragmentShader = bokeh.materialBokeh.fragmentShader.replace('gl_FragColor.a = 1.0;', '')
   const output = new OutputPass()
   composer.addPass(renderPass)
   composer.addPass(ao)
