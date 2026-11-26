@@ -1,0 +1,185 @@
+{
+  "version": "v2-ral",
+  "model": "JDV9382TDP",
+  "defaultColor": "ral3020",
+  "colors": [
+    {
+      "id": "ral3020",
+      "name": "聚德大红",
+      "ral": "RAL3020",
+      "value": "聚德大红 RAL3020",
+      "displayHex": "#c1272d",
+      "hex": "#8B1D23",
+      "preserveOriginal": true
+    },
+    {
+      "id": "ral3000",
+      "name": "赤焰红",
+      "ral": "RAL3000",
+      "value": "赤焰红 RAL3000",
+      "displayHex": "#af2b1e",
+      "hex": "#af2b1e"
+    },
+    {
+      "id": "ral2017",
+      "name": "桔红",
+      "ral": "RAL2017",
+      "value": "桔红 RAL2017",
+      "displayHex": "#fa842b",
+      "hex": "#fa842b"
+    },
+    {
+      "id": "ral1007",
+      "name": "聚德黄色",
+      "ral": "RAL1007",
+      "value": "聚德黄色 RAL1007",
+      "displayHex": "#e88c00",
+      "hex": "#e88c00"
+    },
+    {
+      "id": "ral9016",
+      "name": "白色",
+      "ral": "RAL9016",
+      "value": "白色 RAL9016",
+      "displayHex": "#f1f0ea",
+      "hex": "#f1f0ea"
+    },
+    {
+      "id": "ral7040",
+      "name": "银灰",
+      "ral": "RAL7040",
+      "value": "银灰 RAL7040",
+      "displayHex": "#9da1aa",
+      "hex": "#9da1aa"
+    },
+    {
+      "id": "ral5012",
+      "name": "淡蓝色",
+      "ral": "RAL5012",
+      "value": "淡蓝色 RAL5012",
+      "displayHex": "#3b83bd",
+      "hex": "#3b83bd"
+    },
+    {
+      "id": "ral5002",
+      "name": "东岳蓝",
+      "ral": "RAL5002",
+      "value": "东岳蓝 RAL5002",
+      "displayHex": "#20214f",
+      "hex": "#20214f"
+    },
+    {
+      "id": "ral6016",
+      "name": "苹果绿",
+      "ral": "RAL6016",
+      "value": "苹果绿 RAL6016",
+      "displayHex": "#1e5945",
+      "hex": "#1e5945"
+    },
+    {
+      "id": "ral9005",
+      "name": "黑色",
+      "ral": "RAL9005",
+      "value": "黑色 RAL9005",
+      "displayHex": "#0a0a0a",
+      "hex": "#0a0a0a"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "ral": "",
+      "value": "其他",
+      "displayHex": "",
+      "hex": null
+    }
+  ],
+  "groups": [
+    {
+      "id": "body",
+      "label": "车架 / 鹅颈 / 货台",
+      "parts": [
+        {
+          "name": "main_frame",
+          "materials": [
+            "painted_frame"
+          ]
+        },
+        {
+          "name": "gooseneck",
+          "materials": [
+            "painted_frame",
+            "painted_recess",
+            "deck",
+            "deck_relief"
+          ]
+        },
+        {
+          "name": "deck_plate",
+          "materials": [
+            "deck"
+          ]
+        },
+        {
+          "name": "side_rail_L",
+          "materials": [
+            "painted_frame"
+          ]
+        },
+        {
+          "name": "side_rail_R",
+          "materials": [
+            "painted_frame"
+          ]
+        },
+        {
+          "name": "landing_legs",
+          "materials": [
+            "painted_frame"
+          ]
+        },
+        {
+          "name": "tail_plate",
+          "materials": [
+            "painted_frame",
+            "deck"
+          ]
+        },
+        {
+          "name": "ramp_L",
+          "materials": [
+            "painted_frame"
+          ]
+        },
+        {
+          "name": "ramp_R",
+          "materials": [
+            "painted_frame"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-guard",
+      "label": "侧护板",
+      "parts": [
+        {
+          "name": "side_guard_L",
+          "materials": [
+            "painted_frame",
+            "painted_recess"
+          ]
+        },
+        {
+          "name": "side_guard_R",
+          "materials": [
+            "painted_frame",
+            "painted_recess"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": {
+    "configurator": "/configurator.html?model=JDV9382TDP&vname=低平板半挂车"
+  }
+}

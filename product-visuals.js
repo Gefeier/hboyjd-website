@@ -7,7 +7,7 @@
   const name = a => en ? a.en : a.zh;
   const note = t('AI 外观示意 · 颜色仅供参考，外形与配置以实车及订单为准。','AI appearance illustration. Colours are indicative; actual vehicles and agreed specifications take precedence.');
   const viewerURL = '/vehicle-experience.html' + (en ? '?lang=en' : '');
-  const lowbedViewerURL = '/vehicle-experience.html?' + new URLSearchParams({model:'JDV9382TDP',...(en ? {lang:'en'} : {})});
+  const lowbedViewerURL = '/showroom/jdv9382tdp/' + (en ? '?lang=en' : '');
   const byModel = model => assets.find(a => a.models.includes(model));
   const el = (tag, className, text) => { const n = document.createElement(tag); if (className) n.className = className; if (text) n.textContent = text; return n; };
   const link = (text, href) => { const n = el('a','pv-link',text); n.href = href; return n; };

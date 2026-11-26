@@ -1,0 +1,665 @@
+{
+  "version": 1,
+  "coordinate_system": "glTF Y-up; coordinates LOCAL to the named part node; apply its translation exactly once",
+  "threshold_deg": 30,
+  "weld_tolerance": 1e-05,
+  "format": "float32 little-endian; x1,y1,z1,x2,y2,z2; LineSegments",
+  "presentation_lod": {
+    "min_length": 0.018,
+    "omit_materials": [
+      "deck_relief"
+    ],
+    "note": "Full feature edges also supplied. Display LOD omits repetitive diamond-tread edges and sub-18mm segments, avoiding dense black hatch at overview scale. Does not alter mesh."
+  },
+  "parts": [
+    {
+      "name": "main_frame",
+      "assembledPosition": [
+        1.7779998779296875,
+        0.8544999957084656,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "main_frame.full.f32",
+          "segments": 2598,
+          "bytes": 62352,
+          "sha256": "a97f1ea0eae9087827760f993bf25a8593d14c08309583b8d0be263f6f92c740"
+        },
+        "display": {
+          "file": "main_frame.display.f32",
+          "segments": 676,
+          "bytes": 16224,
+          "sha256": "d4871a02ea22ee30df58a466ad64d50fc374df3a45626acd6fe33c007d369b29"
+        }
+      },
+      "extraction": {
+        "boundary": 422,
+        "crease": 2176,
+        "coplanar_or_smooth_removed": 4558,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "gooseneck",
+      "assembledPosition": [
+        -3.929499864578247,
+        1.2784999907016754,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "gooseneck.full.f32",
+          "segments": 10484,
+          "bytes": 251616,
+          "sha256": "f653f1f74eadb18a0511e00f03b920d79d04b777f039d77cb49b6e60d756378f"
+        },
+        "display": {
+          "file": "gooseneck.display.f32",
+          "segments": 1698,
+          "bytes": 40752,
+          "sha256": "98e17e8111e4021cc7ccfb066dcb94bd437335bf7e30361eba405d8480795b6a"
+        }
+      },
+      "extraction": {
+        "boundary": 408,
+        "crease": 10076,
+        "coplanar_or_smooth_removed": 36086,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "side_rail_L",
+      "assembledPosition": [
+        1.7599999904632568,
+        1.005035400390625,
+        1.4866113662719727
+      ],
+      "files": {
+        "full": {
+          "file": "side_rail_L.full.f32",
+          "segments": 3146,
+          "bytes": 75504,
+          "sha256": "750e80ec4ed0ae34b2fc084aaa9a0d4b1f4b5bf6a30c5c797437d8b767efd289"
+        },
+        "display": {
+          "file": "side_rail_L.display.f32",
+          "segments": 1658,
+          "bytes": 39792,
+          "sha256": "ec705799c52daae2d04de32fa801fe347e1042248ae5057db45c5e83fe69f82e"
+        }
+      },
+      "extraction": {
+        "boundary": 215,
+        "crease": 2931,
+        "coplanar_or_smooth_removed": 5807,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "side_rail_R",
+      "assembledPosition": [
+        1.7599999904632568,
+        1.005035400390625,
+        -1.4866113662719727
+      ],
+      "files": {
+        "full": {
+          "file": "side_rail_R.full.f32",
+          "segments": 3146,
+          "bytes": 75504,
+          "sha256": "e1777a17aced123718adbea51f74d55a7d991428032e8aedb2c04c89f954a9e8"
+        },
+        "display": {
+          "file": "side_rail_R.display.f32",
+          "segments": 1670,
+          "bytes": 40080,
+          "sha256": "7f821eacd57cb8a762dd10ccb7eb506034934d9b1e9d2d763650c2b4c5a6fd2c"
+        }
+      },
+      "extraction": {
+        "boundary": 215,
+        "crease": 2931,
+        "coplanar_or_smooth_removed": 5807,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "deck_plate",
+      "assembledPosition": [
+        1.7599999904632568,
+        1.2044999599456787,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "deck_plate.full.f32",
+          "segments": 930,
+          "bytes": 22320,
+          "sha256": "0f0440e50aaec7ce36e29762eabad84d43f0fe56a16f2227810400a1046a0dbd"
+        },
+        "display": {
+          "file": "deck_plate.display.f32",
+          "segments": 824,
+          "bytes": 19776,
+          "sha256": "a479daee9c23c05c882d6684367cdc8d9a19335bcc571bf50b7d80fc9655f5dc"
+        }
+      },
+      "extraction": {
+        "boundary": 58,
+        "crease": 872,
+        "coplanar_or_smooth_removed": 3447,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "landing_legs",
+      "assembledPosition": [
+        -1.883500099182129,
+        0.5547499656677246,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "landing_legs.full.f32",
+          "segments": 502,
+          "bytes": 12048,
+          "sha256": "109fdd00ca785275e61ba21c5236675c93251bef6adeca4ffeb6c4dbdabb6cb9"
+        },
+        "display": {
+          "file": "landing_legs.display.f32",
+          "segments": 88,
+          "bytes": 2112,
+          "sha256": "c61dff54493f95bfe76fca35fcbb5c56a0cb0807982455373de0d47559a40fdf"
+        }
+      },
+      "extraction": {
+        "boundary": 24,
+        "crease": 478,
+        "coplanar_or_smooth_removed": 4040,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "side_guard_L",
+      "assembledPosition": [
+        -0.1499999761581421,
+        0.6200000047683716,
+        1.5449999570846558
+      ],
+      "files": {
+        "full": {
+          "file": "side_guard_L.full.f32",
+          "segments": 270,
+          "bytes": 6480,
+          "sha256": "1a23902198de84a3fa3bbd6d75aba6524722ab86b71f7855bdff17e8c364b86d"
+        },
+        "display": {
+          "file": "side_guard_L.display.f32",
+          "segments": 212,
+          "bytes": 5088,
+          "sha256": "44b4c7fb95abd0a75b75abf4bcfdd0e6fa0d749af5d9e6768bcdb9d01bf35fe9"
+        }
+      },
+      "extraction": {
+        "boundary": 52,
+        "crease": 218,
+        "coplanar_or_smooth_removed": 320,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "side_guard_R",
+      "assembledPosition": [
+        -0.1499999761581421,
+        0.6200000047683716,
+        -1.5449999570846558
+      ],
+      "files": {
+        "full": {
+          "file": "side_guard_R.full.f32",
+          "segments": 270,
+          "bytes": 6480,
+          "sha256": "bfe1477e86c0e0a27099a0d19f0eb67dee744d423db25b9368ccaf76d08e87b0"
+        },
+        "display": {
+          "file": "side_guard_R.display.f32",
+          "segments": 212,
+          "bytes": 5088,
+          "sha256": "ef691e6e56d0a34419fcf93568f8e04359349cbcc84f262934a14c2058a0e6bf"
+        }
+      },
+      "extraction": {
+        "boundary": 52,
+        "crease": 218,
+        "coplanar_or_smooth_removed": 320,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "tail_plate",
+      "assembledPosition": [
+        5.59710693359375,
+        0.7749999761581421,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "tail_plate.full.f32",
+          "segments": 7279,
+          "bytes": 174696,
+          "sha256": "9f1d887e0cc884e41e300d372dba6ad5cab09a2f0157cbea97cf6de595d0ce6d"
+        },
+        "display": {
+          "file": "tail_plate.display.f32",
+          "segments": 2738,
+          "bytes": 65712,
+          "sha256": "527cd6baf375d4782d51465fcd2cee699e76cf2f2d3df1e100addb08a577e623"
+        }
+      },
+      "extraction": {
+        "boundary": 2610,
+        "crease": 4669,
+        "coplanar_or_smooth_removed": 17229,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "ramp_L",
+      "assembledPosition": [
+        5.176732063293457,
+        2.6721420288085938,
+        1.149999976158142
+      ],
+      "files": {
+        "full": {
+          "file": "ramp_L.full.f32",
+          "segments": 8839,
+          "bytes": 212136,
+          "sha256": "9d20268b34cacd2c6ad5850d6bd169998860e16ea7df12295df2cb0ffc1e5374"
+        },
+        "display": {
+          "file": "ramp_L.display.f32",
+          "segments": 7634,
+          "bytes": 183216,
+          "sha256": "3e3a01d76a9e480b9ecd14d4b2c90348b9bbd32533022a0399c01151002deff8"
+        }
+      },
+      "extraction": {
+        "boundary": 214,
+        "crease": 8625,
+        "coplanar_or_smooth_removed": 18634,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "ramp_R",
+      "assembledPosition": [
+        5.176732063293457,
+        2.6721420288085938,
+        -1.1500000953674316
+      ],
+      "files": {
+        "full": {
+          "file": "ramp_R.full.f32",
+          "segments": 8839,
+          "bytes": 212136,
+          "sha256": "e6309c546bd74058c0ba9cb7baac5c7955db8eb6682e23ed03ded8a1faa861de"
+        },
+        "display": {
+          "file": "ramp_R.display.f32",
+          "segments": 7634,
+          "bytes": 183216,
+          "sha256": "85838950705cd347585946ed1065747dd2edbe84efa7137fb5bec497be291498"
+        }
+      },
+      "extraction": {
+        "boundary": 214,
+        "crease": 8625,
+        "coplanar_or_smooth_removed": 18634,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "axle_1_L",
+      "assembledPosition": [
+        2.5299999713897705,
+        0.5399999618530273,
+        1.2475650310516357
+      ],
+      "files": {
+        "full": {
+          "file": "axle_1_L.full.f32",
+          "segments": 6299,
+          "bytes": 151176,
+          "sha256": "efe1b90d2e5f2b925e8f361adfcb5df750313c7c3c064137c16ec49b133ffe76"
+        },
+        "display": {
+          "file": "axle_1_L.display.f32",
+          "segments": 2130,
+          "bytes": 51120,
+          "sha256": "63d9380c16263628c6aa60dae6def34cbc2e6c730dcfefe29e5e3dfac94894e4"
+        }
+      },
+      "extraction": {
+        "boundary": 1044,
+        "crease": 3911,
+        "coplanar_or_smooth_removed": 13951,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 1344,
+        "display": 768
+      }
+    },
+    {
+      "name": "axle_1_R",
+      "assembledPosition": [
+        2.5299999713897705,
+        0.5399999618530273,
+        -1.2475650310516357
+      ],
+      "files": {
+        "full": {
+          "file": "axle_1_R.full.f32",
+          "segments": 6304,
+          "bytes": 151296,
+          "sha256": "d3fe44ef299b5a0c696b3a95bed0ea92a3c227a55be3b2bba28e9c89540b675d"
+        },
+        "display": {
+          "file": "axle_1_R.display.f32",
+          "segments": 2117,
+          "bytes": 50808,
+          "sha256": "2130030701f79aa85e77332e9eb62b8241349674c2870970fea08c6f4c5aea8e"
+        }
+      },
+      "extraction": {
+        "boundary": 1050,
+        "crease": 3910,
+        "coplanar_or_smooth_removed": 13962,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 1344,
+        "display": 768
+      }
+    },
+    {
+      "name": "axle_2_L",
+      "assembledPosition": [
+        3.6500000953674316,
+        0.5399999618530273,
+        1.2475650310516357
+      ],
+      "files": {
+        "full": {
+          "file": "axle_2_L.full.f32",
+          "segments": 6311,
+          "bytes": 151464,
+          "sha256": "042757eb1fe4799a99de71cf735543d219ad9798c7832cfd2bd7721ddd8c0948"
+        },
+        "display": {
+          "file": "axle_2_L.display.f32",
+          "segments": 2131,
+          "bytes": 51144,
+          "sha256": "50b8c8c9bb2c02b4e099a7e66fe0897cd40a7aa7158d9b0321a97773287df9aa"
+        }
+      },
+      "extraction": {
+        "boundary": 1044,
+        "crease": 3923,
+        "coplanar_or_smooth_removed": 13957,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 1344,
+        "display": 768
+      }
+    },
+    {
+      "name": "axle_2_R",
+      "assembledPosition": [
+        3.6500000953674316,
+        0.5399999618530273,
+        -1.2475650310516357
+      ],
+      "files": {
+        "full": {
+          "file": "axle_2_R.full.f32",
+          "segments": 6316,
+          "bytes": 151584,
+          "sha256": "1e71a98c789a94d70f41940dd4faf4c733dc3252668060baf349dd1b799e5d5a"
+        },
+        "display": {
+          "file": "axle_2_R.display.f32",
+          "segments": 2147,
+          "bytes": 51528,
+          "sha256": "45710bbfe47491654e278fa849971899187fc16b1e536041853a63864e383e9f"
+        }
+      },
+      "extraction": {
+        "boundary": 1046,
+        "crease": 3926,
+        "coplanar_or_smooth_removed": 13930,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 1344,
+        "display": 768
+      }
+    },
+    {
+      "name": "axle_3_L",
+      "assembledPosition": [
+        4.769999980926514,
+        0.5399999618530273,
+        1.2475650310516357
+      ],
+      "files": {
+        "full": {
+          "file": "axle_3_L.full.f32",
+          "segments": 6387,
+          "bytes": 153288,
+          "sha256": "410edf92b2dfc6380e2c84e16f77735e3456289878d3f5ff13e1f46a6898744b"
+        },
+        "display": {
+          "file": "axle_3_L.display.f32",
+          "segments": 2124,
+          "bytes": 50976,
+          "sha256": "c4f4032d30bc44e37ff8580b7f5d1570b6dac0bf9c0c71c5301d52a56bac5d8f"
+        }
+      },
+      "extraction": {
+        "boundary": 1050,
+        "crease": 3993,
+        "coplanar_or_smooth_removed": 13873,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 1344,
+        "display": 768
+      }
+    },
+    {
+      "name": "axle_3_R",
+      "assembledPosition": [
+        4.769999980926514,
+        0.5399999618530273,
+        -1.2475650310516357
+      ],
+      "files": {
+        "full": {
+          "file": "axle_3_R.full.f32",
+          "segments": 6293,
+          "bytes": 151032,
+          "sha256": "f3a3f3d96b4258d596300c528ec4440228b95ccf785461684a5a9a74ecec1bb8"
+        },
+        "display": {
+          "file": "axle_3_R.display.f32",
+          "segments": 2113,
+          "bytes": 50712,
+          "sha256": "cd4c155ab6f591eeab4d16f6d24ce3a8e197538006aa0ce943e476c983e25d51"
+        }
+      },
+      "extraction": {
+        "boundary": 1044,
+        "crease": 3905,
+        "coplanar_or_smooth_removed": 13994,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 1344,
+        "display": 768
+      }
+    },
+    {
+      "name": "axle_beam_1",
+      "assembledPosition": [
+        2.552000045776367,
+        0.5400000214576721,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "axle_beam_1.full.f32",
+          "segments": 8846,
+          "bytes": 212304,
+          "sha256": "0e5fcc578dd589cd436334ff1df70c31e8b7b50819c77637d5cd9c6c8b6cd412"
+        },
+        "display": {
+          "file": "axle_beam_1.display.f32",
+          "segments": 3088,
+          "bytes": 74112,
+          "sha256": "045625027bd91837e9fb05ddad8d02e58443f1d485caf9253ac9b12a4ad474aa"
+        }
+      },
+      "extraction": {
+        "boundary": 512,
+        "crease": 8334,
+        "coplanar_or_smooth_removed": 28532,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "axle_beam_2",
+      "assembledPosition": [
+        3.621999979019165,
+        0.5400000214576721,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "axle_beam_2.full.f32",
+          "segments": 8399,
+          "bytes": 201576,
+          "sha256": "e6d911748fde6f2b0afbc7db9a985c691a2fb1eb199ba5ec45f0573ee6202440"
+        },
+        "display": {
+          "file": "axle_beam_2.display.f32",
+          "segments": 3040,
+          "bytes": 72960,
+          "sha256": "ff17defcc747843e8e19bf07315bec35a804507af5f9d4423efa2c5c45da4bcc"
+        }
+      },
+      "extraction": {
+        "boundary": 512,
+        "crease": 7887,
+        "coplanar_or_smooth_removed": 24731,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    },
+    {
+      "name": "axle_beam_3",
+      "assembledPosition": [
+        4.720000267028809,
+        0.5400000214576721,
+        0
+      ],
+      "files": {
+        "full": {
+          "file": "axle_beam_3.full.f32",
+          "segments": 8308,
+          "bytes": 199392,
+          "sha256": "3c2c213ad647b0690db500b03a3cdf7e3b5e94ced1f94487c34c854c79d57989"
+        },
+        "display": {
+          "file": "axle_beam_3.display.f32",
+          "segments": 2914,
+          "bytes": 69936,
+          "sha256": "098dce7cdb6188e0c52994fd76100099a30d3c128d8c27fabbf19d5fd93c2812"
+        }
+      },
+      "extraction": {
+        "boundary": 512,
+        "crease": 7796,
+        "coplanar_or_smooth_removed": 24882,
+        "degenerate_faces": 0
+      },
+      "tire_semantic_segments": {
+        "full": 0,
+        "display": 0
+      }
+    }
+  ],
+  "total_full_segments": 109766,
+  "tire_line_policy": {
+    "generic_tire_triangle_edges_excluded": true,
+    "full": "7 bead/shoulder/crown profile loops from delivered quantized mesh",
+    "display": "4 bead/shoulder loops from delivered quantized mesh",
+    "segments_per_ring": 96,
+    "note": "Baked normal-map tread and cargo emboss are shading, not geometric feature edges; not exported as ghost wires."
+  },
+  "total_display_segments": 46848
+}

@@ -1,0 +1,8478 @@
+{
+  "version": "v3.3",
+  "date": "2026-11-06",
+  "author": "mo-cloud",
+  "plan_id": 133,
+  "model": "/assets/models/plan133-r14/v14-parts.glb",
+  "model_bytes": 4988712,
+  "coords": "GLB 原始坐标，无节点变换。x=车长方向（车头约-5.73，车尾约5.90），y=朝上（地面约0），z=车宽方向（左正右负，约±1.67）。单位沿用GLB。",
+  "how_to_apply": [
+    "对每个网格的每个三角形，用三角形重心坐标判断归属。",
+    "rules 按数组顺序匹配，第一条命中的决定该三角形归哪个零件；都不命中的归 main_frame。",
+    "exclude_meshes 里的网格整件去掉，不参与切分。",
+    "切完每个零件单独成节点，节点原点移到该零件包围盒中心，材质照旧。",
+    "所有阈值是墨按顶点分布估的初稿，切完必须看截图；需要调就改本文件并在日志写明改了哪条、为什么。"
+  ],
+  "exclude_meshes": [],
+  "rules": [
+    {
+      "part": "axle_beam_1",
+      "meshes": [
+        "PublicUnderbodyGeometry_dark_mechanism",
+        "PublicUnderbodyGeometry_metal_rims",
+        "PublicUnderbodyGeometry_painted_frame"
+      ],
+      "where": "x < 3.09",
+      "note": "Retain complete transverse public axle/suspension; split by x only, never by z."
+    },
+    {
+      "part": "axle_beam_2",
+      "meshes": [
+        "PublicUnderbodyGeometry_dark_mechanism",
+        "PublicUnderbodyGeometry_metal_rims",
+        "PublicUnderbodyGeometry_painted_frame"
+      ],
+      "where": "x >= 3.09 && x < 4.21",
+      "note": "Retain complete transverse public axle/suspension; split by x only, never by z."
+    },
+    {
+      "part": "axle_beam_3",
+      "meshes": [
+        "PublicUnderbodyGeometry_dark_mechanism",
+        "PublicUnderbodyGeometry_metal_rims",
+        "PublicUnderbodyGeometry_painted_frame"
+      ],
+      "where": "x >= 4.21",
+      "note": "Retain complete transverse public axle/suspension; split by x only, never by z."
+    },
+    {
+      "part": "gooseneck",
+      "meshes": [
+        "V14FrontSideWeb_LeftGeometry",
+        "V14FrontLowerFlange_LeftGeometry",
+        "V14FrontUpperFlange_LeftGeometry",
+        "V14FrontSideWeb_RightGeometry",
+        "V14FrontLowerFlange_RightGeometry",
+        "V14FrontUpperFlange_RightGeometry",
+        "V14FrontClosedUndersideGeometry",
+        "FrontBrandGeometry",
+        "GooseneckBrand_LeftGeometry",
+        "GooseneckBrand_RightGeometry"
+      ],
+      "where": "true",
+      "note": "整件归鹅颈，免得 x=-2.10 交界处漏三角形"
+    },
+    {
+      "part": "ramp_L",
+      "meshes": "*",
+      "where": "x >= 5.00 && y >= 1.30 && z > 0"
+    },
+    {
+      "part": "ramp_R",
+      "meshes": "*",
+      "where": "x >= 5.00 && y >= 1.30 && z <= 0"
+    },
+    {
+      "part": "ramp_L",
+      "meshes": [
+        "PublicGeometry_metal_rims"
+      ],
+      "where": "x >= 4.50 && y >= 1.10 && z > 0",
+      "note": "爬梯拉链"
+    },
+    {
+      "part": "ramp_R",
+      "meshes": [
+        "PublicGeometry_metal_rims"
+      ],
+      "where": "x >= 4.50 && y >= 1.10 && z <= 0",
+      "note": "爬梯拉链"
+    },
+    {
+      "part": "tail_plate",
+      "meshes": "*",
+      "where": "x >= 5.40 && y < 1.30",
+      "note": "爬梯根部 y>=1.30 已归爬梯；含后尾灯、RearBrand、两片挡泥板"
+    },
+    {
+      "part": "tail_plate",
+      "meshes": [
+        "BrandedThinMudflapGeometry",
+        "BrandedThinMudflapGeometry.001"
+      ],
+      "where": "true"
+    },
+    {
+      "part": "axle_1_L",
+      "meshes": [
+        "PublicGeometry_rubber_tires"
+      ],
+      "where": "x < 3.09 && z > 0"
+    },
+    {
+      "part": "axle_1_R",
+      "meshes": [
+        "PublicGeometry_rubber_tires"
+      ],
+      "where": "x < 3.09 && z <= 0"
+    },
+    {
+      "part": "axle_2_L",
+      "meshes": [
+        "PublicGeometry_rubber_tires"
+      ],
+      "where": "x >= 3.09 && x < 4.21 && z > 0"
+    },
+    {
+      "part": "axle_2_R",
+      "meshes": [
+        "PublicGeometry_rubber_tires"
+      ],
+      "where": "x >= 3.09 && x < 4.21 && z <= 0"
+    },
+    {
+      "part": "axle_3_L",
+      "meshes": [
+        "PublicGeometry_rubber_tires"
+      ],
+      "where": "x >= 4.21 && z > 0"
+    },
+    {
+      "part": "axle_3_R",
+      "meshes": [
+        "PublicGeometry_rubber_tires"
+      ],
+      "where": "x >= 4.21 && z <= 0"
+    },
+    {
+      "part": "axle_1_L",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x >= 1.90 && x < 3.09 && y < 1.10 && abs(z) > 0.85 && z > 0"
+    },
+    {
+      "part": "axle_1_R",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x >= 1.90 && x < 3.09 && y < 1.10 && abs(z) > 0.85 && z <= 0"
+    },
+    {
+      "part": "axle_2_L",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x >= 3.09 && x < 4.21 && y < 1.10 && abs(z) > 0.85 && z > 0"
+    },
+    {
+      "part": "axle_2_R",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x >= 3.09 && x < 4.21 && y < 1.10 && abs(z) > 0.85 && z <= 0"
+    },
+    {
+      "part": "axle_3_L",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x >= 4.21 && x < 5.40 && y < 1.10 && abs(z) > 0.85 && z > 0"
+    },
+    {
+      "part": "axle_3_R",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x >= 4.21 && x < 5.40 && y < 1.10 && abs(z) > 0.85 && z <= 0"
+    },
+    {
+      "part": "landing_legs",
+      "meshes": [
+        "PublicGeometry_dark_mechanism"
+      ],
+      "where": "x < -1.60"
+    },
+    {
+      "part": "landing_legs",
+      "meshes": [
+        "PublicGeometry_painted_frame"
+      ],
+      "where": "x >= -2.60 && x < -1.60 && y < 0.60",
+      "note": "支腿底座红色垫板"
+    },
+    {
+      "part": "gooseneck",
+      "meshes": "*",
+      "where": "x < -2.10",
+      "note": "含鹅颈上台面、V14Front* 六块、FrontBrand、GooseneckBrand"
+    },
+    {
+      "part": "side_guard_L",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_reflector_white"
+      ],
+      "where": "x < 1.90 && y < 0.80 && z > 1.00"
+    },
+    {
+      "part": "side_guard_R",
+      "meshes": [
+        "PublicGeometry_metal_rims",
+        "PublicGeometry_reflector_white"
+      ],
+      "where": "x < 1.90 && y < 0.80 && z < -1.00"
+    },
+    {
+      "part": "deck_plate",
+      "meshes": [
+        "PublicGeometry_deck",
+        "PublicGeometry_deck_relief",
+        "DeckBrandGeometry"
+      ],
+      "where": "x >= -2.10"
+    },
+    {
+      "part": "side_rail_L",
+      "meshes": "*",
+      "where": "z > 1.45 && y < 1.85"
+    },
+    {
+      "part": "side_rail_R",
+      "meshes": "*",
+      "where": "z < -1.45 && y < 1.85"
+    }
+  ],
+  "default_part": "main_frame",
+  "explode": {
+    "note": "v3.3：每个轴组按左右切成两半，各自往外散（左往z+、右往z-），不再整组横移。v3 整组往z+移0.9–1.4，右侧双胎(z≈-1.58..-0.92)被推到z≈-0.7..+0.5，正好穿进车架中间，这就是丽丽截图里轮子卡在货台缝里的原因。散开时轮胎底部仍须在地面以上（lift 0.8 不变）。",
+    "parts": {
+      "main_frame": {
+        "offset": [
+          0,
+          0.6,
+          0
+        ],
+        "assemble_screen": 1
+      },
+      "gooseneck": {
+        "offset": [
+          -1.6,
+          1.4,
+          0.25
+        ],
+        "assemble_screen": 2
+      },
+      "side_rail_L": {
+        "offset": [
+          0,
+          0.9,
+          1.8
+        ],
+        "assemble_screen": 3
+      },
+      "side_rail_R": {
+        "offset": [
+          0,
+          0.7,
+          -1.7
+        ],
+        "assemble_screen": 3
+      },
+      "deck_plate": {
+        "offset": [
+          0,
+          2.4,
+          0
+        ],
+        "assemble_screen": 3
+      },
+      "landing_legs": {
+        "offset": [
+          -0.2,
+          -0.6,
+          1.2
+        ],
+        "assemble_screen": 4
+      },
+      "side_guard_L": {
+        "offset": [
+          0,
+          -0.2,
+          2.2
+        ],
+        "assemble_screen": 4
+      },
+      "side_guard_R": {
+        "offset": [
+          0,
+          -0.2,
+          -2.1
+        ],
+        "assemble_screen": 4
+      },
+      "tail_plate": {
+        "offset": [
+          1.5,
+          0.5,
+          0
+        ],
+        "assemble_screen": 5
+      },
+      "ramp_L": {
+        "offset": [
+          1.8,
+          1.8,
+          0.6
+        ],
+        "assemble_screen": 5
+      },
+      "ramp_R": {
+        "offset": [
+          1.9,
+          1.6,
+          -0.5
+        ],
+        "assemble_screen": 5
+      },
+      "axle_1_L": {
+        "offset": [
+          -0.5,
+          -0.55,
+          1.1
+        ],
+        "assemble_screen": 4
+      },
+      "axle_1_R": {
+        "offset": [
+          -0.5,
+          -0.55,
+          -1
+        ],
+        "assemble_screen": 4
+      },
+      "axle_2_L": {
+        "offset": [
+          0,
+          -0.6,
+          1.3
+        ],
+        "assemble_screen": 4
+      },
+      "axle_2_R": {
+        "offset": [
+          0,
+          -0.6,
+          -1.2
+        ],
+        "assemble_screen": 4
+      },
+      "axle_3_L": {
+        "offset": [
+          0.5,
+          -0.55,
+          1.5
+        ],
+        "assemble_screen": 4
+      },
+      "axle_3_R": {
+        "offset": [
+          0.5,
+          -0.55,
+          -1.4
+        ],
+        "assemble_screen": 4
+      },
+      "axle_beam_1": {
+        "offset": [
+          0,
+          -0.55,
+          0
+        ],
+        "assemble_screen": 4,
+        "assemble_phase": "before_wheels"
+      },
+      "axle_beam_2": {
+        "offset": [
+          0,
+          -0.55,
+          0
+        ],
+        "assemble_screen": 4,
+        "assemble_phase": "before_wheels"
+      },
+      "axle_beam_3": {
+        "offset": [
+          0,
+          -0.55,
+          0
+        ],
+        "assemble_screen": 4,
+        "assemble_phase": "before_wheels"
+      }
+    },
+    "lift": 0.8,
+    "axle_beam_note": "第四轮要并回的三块车底网格(车桥/悬挂，z≈±1.12跨过中线)不要按z正负切开，单独成 axle_beam_1/2/3，只往下落、不横移，偏移约[同轴dx, -0.55, 0]；左右两半轮子往外散，合拢时先落车桥再收轮子。"
+  },
+  "screens": [
+    {
+      "index": 0,
+      "content": "全部零件散开，全部是线稿，从斜前方看每块之间都有空隙",
+      "caption": "占位：标题一行"
+    },
+    {
+      "index": 1,
+      "content": "主车架落位",
+      "caption": "占位：车架参数（待丽丽给公开口径）"
+    },
+    {
+      "index": 2,
+      "content": "鹅颈合上",
+      "caption": "占位"
+    },
+    {
+      "index": 3,
+      "content": "两侧边梁合拢，货台板落下",
+      "caption": "占位"
+    },
+    {
+      "index": 4,
+      "content": "三轴、支腿、侧防护装上，车站起来",
+      "caption": "占位：轴数/承载（待丽丽给）"
+    },
+    {
+      "index": 5,
+      "content": "后尾板、两块爬梯装上",
+      "caption": "占位"
+    },
+    {
+      "index": 6,
+      "content": "剩余线稿全部扫成实体，整车亮相",
+      "caption": "占位：品牌一句"
+    },
+    {
+      "index": 7,
+      "content": "镜头进入原地选配视角，车架鹅颈货台与侧护板分别换色",
+      "caption": "车身配色"
+    }
+  ],
+  "camera": {
+    "auto_orbit": "无人操作时绕车慢速旋转",
+    "mouse": "鼠标进入画面停自动，视角跟随鼠标；移出1.5秒后平滑接回",
+    "touch": "手指横向拖动接管，松手接回；不用陀螺仪",
+    "min_elevation_deg": 0,
+    "note": "俯仰不低于水平线，任何时候看不到车底",
+    "exploded": {
+      "height": [
+        3,
+        3.5
+      ],
+      "pitch_down_deg": [
+        15,
+        20
+      ]
+    },
+    "assembled": {
+      "height": [
+        1.6,
+        2.2
+      ]
+    },
+    "transition": "随拼装进度从exploded平滑降到assembled，全程不低于水平线",
+    "orbit_range_deg": "以斜前45°为中心±35°摆动，不停在正侧面"
+  },
+  "changelog": [
+    "v2 (2026-11-05 墨): 只改 explode 偏移，切分 rules 和 v1 完全相同。偏移缩到约一半，方向和距离错开，不再整齐划一；新增 visual 一节，用来去掉玩具感。",
+    "v3 (11-06 墨)：丽丽定图纸变实体方向；v2偏移太小+侧面平视导致散开状态读不出，偏移放大并改向上/向外；加散开机位与合拢机位两种状态；加line_to_solid。",
+    "v3.3 (11-06 墨)：轴组拆左右两半往外散，修轮子穿进车架；记录胎纹方块问题和改法。切分只在轴组上加 z 正负条件，其它 rules 不变。"
+  ],
+  "visual": {
+    "paint": "深红亮面汽车漆，带清漆层（clearcoat 约1，粗糙度约0.25），不要粉红和哑光塑料感。参照厂区实拍，实拍车身红色像素中位数约 #AD2126；当前渲染中位数约 #DA6061，明显偏亮偏粉。渲染出来的车身中位色要落在 #9A1A1E 到 #B5262A 之间。",
+    "camera": "见 camera.exploded / camera.assembled：散开时高3.0–3.5俯看15–20°，合拢后降到1.6–2.2。",
+    "light": "一盏主光加一道轮廓光，暗部要压得住，车漆上要有一条清楚的长条高光；不用四面打满的柔光箱。",
+    "ground": "v3 作废旧说法：改为冷白背景，地面反射几乎看不出，只留接触阴影（见 line_to_solid）。",
+    "small_parts": "悬空的小圆件、连接耳在爆炸状态下藏起来或者并到大件里，不要让它们单独飘着。",
+    "scale_hint": "可选：地面上加一条淡的尺寸线，或者远处放一个人形剪影当参照，二选一，由丽丽定。"
+  },
+  "line_to_solid": {
+    "rule": "零件在assemble_screen合上时，从一端向另一端扫过，线稿层换成实体层，扫的边沿一道品牌红细亮线",
+    "line_color": "#3A3F45",
+    "active_line_color": "品牌红",
+    "line_face": "白色半透明面，透明度约0.15",
+    "edges": "用澜心导出的特征边线；没有时先用EdgesGeometry阈值30°",
+    "screen6": "所有残余线稿扫成实体，整车亮相",
+    "background": "#F3F4F5 冷白 + 1px低透明网格 + 不带数字的标注线/十字标记",
+    "floor_reflection": "减弱到几乎看不出，保留接触阴影"
+  },
+  "tires": {
+    "finding": "原模型 PublicGeometry_rubber_tires = 12个光滑胎体(各1280顶点，直径约1.04，宽约0.33) + 1152块独立小方块胎纹。每条胎96块=3排×32块，每11.25°一块，单块约9cm×7cm×厚7mm，贴在/半埋在胎体表面(胎体最大半径0.520，块外沿0.507–0.514)。网页里显示成一圈一圈的薄片，描线时每块都出边线，线稿里的轮子就像叠起来的切片。",
+    "fix": "PB240181 实拍修订：连续胎体，3 条折线宽主沟、2 条细割纹、细浅错位横纹和胎肩短切口；替代旧版 4 条直沟。禁止恢复独立方块胎纹。",
+    "implementation": {
+      "method": "photo-referenced continuous recessed geometry",
+      "wide_zigzag_channels": 3,
+      "fine_inner_channels": 2,
+      "repeats": 32,
+      "radial_segments": 256,
+      "rings": 43,
+      "source": "轮胎1/2/正面.HEIC",
+      "dimensions_are_visual_estimates": true
+    },
+    "previous_fix_superseded": "删掉1152块胎纹方块；胎体换成连续纵向花纹(半挂车常见的直沟纹，4条环向沟)，用法线贴图或在胎体上直接挖沟，二选一，澜心报面数和截图。描线时轮胎只出外轮廓和沟槽，不出每块的边。"
+  },
+  "implementation_notes": [
+    "Legacy exclude_meshes removed per axle_beam_note: all three public suspension meshes retained as axle_beam_1/2/3.",
+    "Beam offsets explicitly [0,-0.55,0]: user requested vertical only; do not inherit wheel dx.",
+    "Screen4: beams settle first, then left/right wheels close; public lift stays0.8 until wheel closing, then returns0.",
+    "Tires: delete all1152 disconnected boxes and replace the12 old lathed bodies with256-segment,4-groove continuous closed bodies plus shallow staggered transverse sipes. No external CAD or AI image textures.",
+    "PB240181 photo detail revision: three wide zigzag tyre grooves, actual rim vents, four goose-neck hatch leaves with recessed tray, white/red branded flaps. Node IDs/offsets unchanged; read new GLB node centers instead of caching old centers."
+  ],
+  "goose_connection": {
+    "source": "four user-supplied PB240181 connection closeups 2026-11-06",
+    "deck_height": 1.22,
+    "raised_hole_centres_y": 1.3,
+    "wing_top_y": 1.382,
+    "through_holes": 12,
+    "closed_tapered_wings": 2,
+    "round_markers": 2,
+    "round_reflectors": 2,
+    "root_front_plane_x": -2.58,
+    "wing_front_plane_x": -2.58,
+    "old_front_plane_mismatch": 0.446,
+    "embedded_deck_x": [
+      -2.568,
+      -2.1
+    ],
+    "embedded_deck_abs_z": [
+      0.8058,
+      1.63
+    ],
+    "deck_relief_source": "copied main deck cells with original 0.095 grid and alternating row orientation",
+    "rear_closure_bounds": [
+      [
+        -2.245,
+        1.204,
+        -0.635
+      ],
+      [
+        -2.221,
+        1.416,
+        0.635
+      ]
+    ],
+    "landing_bounds": [
+      [
+        -2.221,
+        1.204,
+        -0.803
+      ],
+      [
+        -2.1,
+        1.22,
+        0.803
+      ]
+    ],
+    "replacement_node": "gooseneck",
+    "dimensions_are_visual_estimates": true,
+    "removed_components": [
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 10,
+        "bounds": [
+          [
+            -2.119999885559082,
+            0.6600000262260437,
+            0.778181791305542
+          ],
+          [
+            -2.0999999046325684,
+            1.2079999446868896,
+            1.6299999952316284
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.119999885559082,
+            0.8100000023841858,
+            -1.6349999904632568
+          ],
+          [
+            -2.119999885559082,
+            1.2079999446868896,
+            -1.6130001544952393
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.119999885559082,
+            0.7919999957084656,
+            -1.633000135421753
+          ],
+          [
+            -2.119999885559082,
+            0.8100000023841858,
+            -1.4909999370574951
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.119999885559082,
+            0.7919999957084656,
+            1.4910000562667847
+          ],
+          [
+            -2.119999885559082,
+            0.8100000023841858,
+            1.6330000162124634
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.119999885559082,
+            0.8100000023841858,
+            1.6130000352859497
+          ],
+          [
+            -2.119999885559082,
+            1.2079999446868896,
+            1.6349999904632568
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.119999885559082,
+            1.190000057220459,
+            -1.633000135421753
+          ],
+          [
+            -2.119999885559082,
+            1.2079999446868896,
+            -1.4869999885559082
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 10,
+        "bounds": [
+          [
+            -2.119999885559082,
+            0.6600000262260437,
+            -1.6299998760223389
+          ],
+          [
+            -2.0999999046325684,
+            1.2079999446868896,
+            -0.778181791305542
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.119999885559082,
+            1.190000057220459,
+            1.4869999885559082
+          ],
+          [
+            -2.119999885559082,
+            1.2079999446868896,
+            1.6330000162124634
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 42,
+        "bounds": [
+          [
+            -2.114499807357788,
+            1.2055000066757202,
+            -1.630000114440918
+          ],
+          [
+            -2.111499786376953,
+            1.220500111579895,
+            -0.778181791305542
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 0,
+        "triangles": 42,
+        "bounds": [
+          [
+            -2.114499807357788,
+            1.2055000066757202,
+            0.7781818509101868
+          ],
+          [
+            -2.111499786376953,
+            1.220500111579895,
+            1.630000114440918
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 636,
+        "bounds": [
+          [
+            -2.1460001468658447,
+            1.00600004196167,
+            -1.5220000743865967
+          ],
+          [
+            -2.134000062942505,
+            1.0700000524520874,
+            -1.4579999446868896
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 636,
+        "bounds": [
+          [
+            -2.1460001468658447,
+            1.00600004196167,
+            1.4580000638961792
+          ],
+          [
+            -2.134000062942505,
+            1.0699999332427979,
+            1.5219999551773071
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            -1.5799999237060547
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            -1.5399999618530273
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            -1.437636375427246
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            -1.3976364135742188
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            -1.2952725887298584
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            -1.255272626876831
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            -1.1529090404510498
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            -1.1129090785980225
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            -1.0105454921722412
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            -0.9705455303192139
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            -0.8681819438934326
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            -0.8281819820404053
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            0.8281818628311157
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            0.8681818246841431
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            0.9705454707145691
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            1.0105454921722412
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            1.1129090785980225
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            1.1529090404510498
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            1.2552727460861206
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            1.295272707939148
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            1.3976364135742188
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            1.437636375427246
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "gooseneck",
+        "material": 4,
+        "triangles": 508,
+        "bounds": [
+          [
+            -2.1369998455047607,
+            1.1549999713897705,
+            1.5399999618530273
+          ],
+          [
+            -2.126999855041504,
+            1.1949999332427979,
+            1.5799999237060547
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 40,
+        "bounds": [
+          [
+            -2.111499786376953,
+            1.2055000066757202,
+            -1.627000093460083
+          ],
+          [
+            -2.0194997787475586,
+            1.220500111579895,
+            -0.778181791305542
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.0999999046325684,
+            0.6600000262260437,
+            -1.6299998760223389
+          ],
+          [
+            -2.0999999046325684,
+            1.2079999446868896,
+            -0.778181791305542
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 2,
+        "bounds": [
+          [
+            -2.0999999046325684,
+            0.6600000262260437,
+            0.778181791305542
+          ],
+          [
+            -2.0999999046325684,
+            1.2079999446868896,
+            1.6299998760223389
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 66,
+        "bounds": [
+          [
+            -2.0935001373291016,
+            0.6403341293334961,
+            -1.6251845359802246
+          ],
+          [
+            -2.0764999389648438,
+            0.8986659049987793,
+            -0.791529655456543
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 108,
+        "bounds": [
+          [
+            -2.0920000076293945,
+            0.6600000858306885,
+            -0.809181809425354
+          ],
+          [
+            -2.078000068664551,
+            1.2000000476837158,
+            -0.7651818990707397
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 108,
+        "bounds": [
+          [
+            -2.0920000076293945,
+            0.6600000858306885,
+            0.7651817798614502
+          ],
+          [
+            -2.078000068664551,
+            1.2000000476837158,
+            0.809181809425354
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 66,
+        "bounds": [
+          [
+            -2.0934998989105225,
+            0.6403341293334961,
+            0.7915297150611877
+          ],
+          [
+            -2.0764999389648438,
+            0.8986659049987793,
+            1.6251845359802246
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "main_frame",
+        "material": 0,
+        "triangles": 40,
+        "bounds": [
+          [
+            -2.111499786376953,
+            1.2055000066757202,
+            0.7781818509101868
+          ],
+          [
+            -2.0194997787475586,
+            1.220500111579895,
+            1.627000093460083
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "side_rail_L",
+        "material": 0,
+        "triangles": 26,
+        "bounds": [
+          [
+            -2.111499786376953,
+            1.2055000066757202,
+            1.627000093460083
+          ],
+          [
+            -2.0194997787475586,
+            1.220500111579895,
+            1.630000114440918
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "side_rail_L",
+        "material": 0,
+        "triangles": 42,
+        "bounds": [
+          [
+            -2.0934998989105225,
+            0.840383768081665,
+            1.6109299659729004
+          ],
+          [
+            -2.0764999389648438,
+            0.8986659049987793,
+            1.6266522407531738
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "side_rail_R",
+        "material": 0,
+        "triangles": 26,
+        "bounds": [
+          [
+            -2.111499786376953,
+            1.2055000066757202,
+            -1.630000114440918
+          ],
+          [
+            -2.0194997787475586,
+            1.220500111579895,
+            -1.627000093460083
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      },
+      {
+        "part": "side_rail_R",
+        "material": 0,
+        "triangles": 42,
+        "bounds": [
+          [
+            -2.0934998989105225,
+            0.840383768081665,
+            -1.6266522407531738
+          ],
+          [
+            -2.0764999389648438,
+            0.8986659049987793,
+            -1.6109299659729004
+          ]
+        ],
+        "reason": "old split transverse wing, false silver hole or old circular marker"
+      }
+    ]
+  },
+  "photo_revision": "PB240181-2026-11-10-r14-drums",
+  "gooseneck_section": {
+    "width": 0.185,
+    "normal_thickness": 0.02,
+    "samples": 48,
+    "top_path": [
+      [
+        -5.714,
+        1.94
+      ],
+      [
+        -2.82,
+        1.94
+      ],
+      [
+        -2.8062577777777773,
+        1.9396711111111113
+      ],
+      [
+        -2.792995555555556,
+        1.9387022222222223
+      ],
+      [
+        -2.7801600000000004,
+        1.9371200000000002
+      ],
+      [
+        -2.7676977777777783,
+        1.9349511111111115
+      ],
+      [
+        -2.755555555555556,
+        1.9322222222222223
+      ],
+      [
+        -2.7436800000000003,
+        1.92896
+      ],
+      [
+        -2.732017777777778,
+        1.925191111111111
+      ],
+      [
+        -2.7205155555555556,
+        1.9209422222222219
+      ],
+      [
+        -2.7091200000000004,
+        1.9162400000000004
+      ],
+      [
+        -2.6977777777777776,
+        1.911111111111111
+      ],
+      [
+        -2.6864355555555557,
+        1.9055822222222223
+      ],
+      [
+        -2.67504,
+        1.89968
+      ],
+      [
+        -2.663537777777778,
+        1.893431111111111
+      ],
+      [
+        -2.6518755555555558,
+        1.8868622222222222
+      ],
+      [
+        -2.64,
+        1.88
+      ],
+      [
+        -2.6080000000000005,
+        1.861338725925926
+      ],
+      [
+        -2.576,
+        1.842675140740741
+      ],
+      [
+        -2.544000000000001,
+        1.8240096000000001
+      ],
+      [
+        -2.512000000000001,
+        1.8053424592592595
+      ],
+      [
+        -2.4800000000000004,
+        1.7866740740740745
+      ],
+      [
+        -2.448,
+        1.7680048000000002
+      ],
+      [
+        -2.4160000000000004,
+        1.7493349925925927
+      ],
+      [
+        -2.384,
+        1.7306650074074075
+      ],
+      [
+        -2.3520000000000003,
+        1.7119952
+      ],
+      [
+        -2.3200000000000003,
+        1.693325925925926
+      ],
+      [
+        -2.288,
+        1.674657540740741
+      ],
+      [
+        -2.256,
+        1.6559904
+      ],
+      [
+        -2.224,
+        1.6373248592592593
+      ],
+      [
+        -2.192,
+        1.618661274074074
+      ],
+      [
+        -2.16,
+        1.6
+      ],
+      [
+        -2.1522666666666668,
+        1.595419140740741
+      ],
+      [
+        -2.145066666666667,
+        1.5909611259259262
+      ],
+      [
+        -2.1384000000000003,
+        1.5865728000000006
+      ],
+      [
+        -2.1322666666666676,
+        1.582201007407408
+      ],
+      [
+        -2.1266666666666674,
+        1.5777925925925929
+      ],
+      [
+        -2.1216,
+        1.5732944
+      ],
+      [
+        -2.1170666666666667,
+        1.568653274074074
+      ],
+      [
+        -2.1130666666666666,
+        1.5638160592592594
+      ],
+      [
+        -2.1096,
+        1.5587296000000002
+      ],
+      [
+        -2.106666666666667,
+        1.5533407407407407
+      ],
+      [
+        -2.1042666666666667,
+        1.5475963259259262
+      ],
+      [
+        -2.1024000000000003,
+        1.5414432
+      ],
+      [
+        -2.101066666666667,
+        1.5348282074074073
+      ],
+      [
+        -2.1002666666666667,
+        1.5276981925925925
+      ],
+      [
+        -2.1,
+        1.52
+      ],
+      [
+        -2.1,
+        1.204
+      ]
+    ],
+    "mirror_about_z": true
+  },
+  "wheel_refinement": {
+    "profile": "continuous structured stamped dish and integrated vent chamfers; cast hub ribs, stepped circular seats and rounded octagonal cap; flat nonmetal white HBXQ and ring",
+    "satin_material": "stamped_wheel_satin",
+    "print_material": "hub_white_print",
+    "no_detached_hole_lips": true,
+    "tread_geometry_unchanged": true,
+    "integrated_sidewall_moulding_added": true
+  },
+  "gooseneck_recess": {
+    "inset": 0.075,
+    "web_outer_abs_z_before": 0.805840015411377,
+    "web_outer_abs_z_after": 0.730840015411377,
+    "upper_flange_outer_abs_z": 0.82,
+    "lower_flange_outer_abs_z": 0.825,
+    "recess_to_upper_flange": 0.08915998458862295,
+    "ribs": [
+      {
+        "side": -1,
+        "index": 0,
+        "outline_xy": [
+          [
+            -3.072532610940648,
+            1.4392130497573836
+          ],
+          [
+            -2.8330921966347447,
+            1.940541417210368
+          ],
+          [
+            -2.846390628716545,
+            1.940541417210368
+          ],
+          [
+            -3.0838069936836567,
+            1.4434509030604785
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": -1,
+        "index": 1,
+        "outline_xy": [
+          [
+            -2.847427490208928,
+            1.3138218441525777
+          ],
+          [
+            -2.544507107550176,
+            1.8249999898892206
+          ],
+          [
+            -2.554872860340185,
+            1.8310463142957942
+          ],
+          [
+            -2.8572160989789688,
+            1.3208420990928476
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": -1,
+        "index": 2,
+        "outline_xy": [
+          [
+            -2.653574135366114,
+            1.131137067737709
+          ],
+          [
+            -2.2443996975347695,
+            1.6499118014167358
+          ],
+          [
+            -2.2548673034812223,
+            1.6560175365808465
+          ],
+          [
+            -2.6611759039347667,
+            1.1408762752915311
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": 1,
+        "index": 0,
+        "outline_xy": [
+          [
+            -3.072532610940648,
+            1.4392130497573836
+          ],
+          [
+            -2.8330921966347447,
+            1.940541417210368
+          ],
+          [
+            -2.846390628716545,
+            1.940541417210368
+          ],
+          [
+            -3.0838069936836567,
+            1.4434509030604785
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": 1,
+        "index": 1,
+        "outline_xy": [
+          [
+            -2.847427490208928,
+            1.3138218441525777
+          ],
+          [
+            -2.544507107550176,
+            1.8249999898892206
+          ],
+          [
+            -2.554872860340185,
+            1.8310463142957942
+          ],
+          [
+            -2.8572160989789688,
+            1.3208420990928476
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": 1,
+        "index": 2,
+        "outline_xy": [
+          [
+            -2.653574135366114,
+            1.131137067737709
+          ],
+          [
+            -2.2443996975347695,
+            1.6499118014167358
+          ],
+          [
+            -2.2548673034812223,
+            1.6560175365808465
+          ],
+          [
+            -2.6611759039347667,
+            1.1408762752915311
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      }
+    ],
+    "audit": [
+      {
+        "primitive": 0,
+        "action": "fit internal crossmembers inside existing service-compartment inner walls, preventing side penetration after web inset",
+        "z_scale": 0.79291436336265,
+        "affected_vertices": 1844
+      },
+      {
+        "primitive": 0,
+        "action": "replace six shallow backward-leaning strips with full-depth correctly leaning fan ribs",
+        "removed_triangles": 648
+      },
+      {
+        "primitive": 1,
+        "action": "fit internal crossmembers inside existing service-compartment inner walls, preventing side penetration after web inset",
+        "z_scale": 0.8281309130950837,
+        "affected_vertices": 2384
+      },
+      {
+        "primitive": 2,
+        "material": 4,
+        "action": "inset external web or attached marking",
+        "shift": 0.075,
+        "triangles": 1296
+      },
+      {
+        "primitive": 3,
+        "material": 5,
+        "action": "inset external web or attached marking",
+        "shift": 0.075,
+        "triangles": 216
+      },
+      {
+        "primitive": 4,
+        "material": 10,
+        "action": "inset external web or attached marking",
+        "shift": 0.075,
+        "triangles": 2
+      },
+      {
+        "primitive": 5,
+        "material": 10,
+        "action": "inset external web or attached marking",
+        "shift": 0.075,
+        "triangles": 2
+      },
+      {
+        "primitive": 7,
+        "material": 0,
+        "action": "inset external web or attached marking",
+        "shift": 0.075,
+        "triangles": 956
+      },
+      {
+        "primitive": 9,
+        "material": 0,
+        "action": "inset external web or attached marking",
+        "shift": 0.075,
+        "triangles": 956
+      },
+      {
+        "primitive": 16,
+        "action": "close local root joint to recessed web; extend side platform inner edge or front wing inner return",
+        "affected_vertices": 36,
+        "new_inner_abs_z": 0.729840015411377,
+        "xy_unchanged": true
+      }
+    ],
+    "interior_service_walls_preserved": true,
+    "photo_based_display_estimate_not_cad_dimensions": true
+  },
+  "gooseneck_profile": {
+    "modified_primitives": [
+      7,
+      9,
+      12,
+      20
+    ],
+    "cap_width": 0.185,
+    "cap_normal_thickness": 0.02,
+    "web_depth": 0.010080039501190186,
+    "web_recess_unchanged": true,
+    "upper_path_xy": [
+      [
+        -5.714,
+        1.94
+      ],
+      [
+        -2.82,
+        1.94
+      ],
+      [
+        -2.8062577777777773,
+        1.9396711111111113
+      ],
+      [
+        -2.792995555555556,
+        1.9387022222222223
+      ],
+      [
+        -2.7801600000000004,
+        1.9371200000000002
+      ],
+      [
+        -2.7676977777777783,
+        1.9349511111111115
+      ],
+      [
+        -2.755555555555556,
+        1.9322222222222223
+      ],
+      [
+        -2.7436800000000003,
+        1.92896
+      ],
+      [
+        -2.732017777777778,
+        1.925191111111111
+      ],
+      [
+        -2.7205155555555556,
+        1.9209422222222219
+      ],
+      [
+        -2.7091200000000004,
+        1.9162400000000004
+      ],
+      [
+        -2.6977777777777776,
+        1.911111111111111
+      ],
+      [
+        -2.6864355555555557,
+        1.9055822222222223
+      ],
+      [
+        -2.67504,
+        1.89968
+      ],
+      [
+        -2.663537777777778,
+        1.893431111111111
+      ],
+      [
+        -2.6518755555555558,
+        1.8868622222222222
+      ],
+      [
+        -2.64,
+        1.88
+      ],
+      [
+        -2.6080000000000005,
+        1.861338725925926
+      ],
+      [
+        -2.576,
+        1.842675140740741
+      ],
+      [
+        -2.544000000000001,
+        1.8240096000000001
+      ],
+      [
+        -2.512000000000001,
+        1.8053424592592595
+      ],
+      [
+        -2.4800000000000004,
+        1.7866740740740745
+      ],
+      [
+        -2.448,
+        1.7680048000000002
+      ],
+      [
+        -2.4160000000000004,
+        1.7493349925925927
+      ],
+      [
+        -2.384,
+        1.7306650074074075
+      ],
+      [
+        -2.3520000000000003,
+        1.7119952
+      ],
+      [
+        -2.3200000000000003,
+        1.693325925925926
+      ],
+      [
+        -2.288,
+        1.674657540740741
+      ],
+      [
+        -2.256,
+        1.6559904
+      ],
+      [
+        -2.224,
+        1.6373248592592593
+      ],
+      [
+        -2.192,
+        1.618661274074074
+      ],
+      [
+        -2.16,
+        1.6
+      ],
+      [
+        -2.1522666666666668,
+        1.595419140740741
+      ],
+      [
+        -2.145066666666667,
+        1.5909611259259262
+      ],
+      [
+        -2.1384000000000003,
+        1.5865728000000006
+      ],
+      [
+        -2.1322666666666676,
+        1.582201007407408
+      ],
+      [
+        -2.1266666666666674,
+        1.5777925925925929
+      ],
+      [
+        -2.1216,
+        1.5732944
+      ],
+      [
+        -2.1170666666666667,
+        1.568653274074074
+      ],
+      [
+        -2.1130666666666666,
+        1.5638160592592594
+      ],
+      [
+        -2.1096,
+        1.5587296000000002
+      ],
+      [
+        -2.106666666666667,
+        1.5533407407407407
+      ],
+      [
+        -2.1042666666666667,
+        1.5475963259259262
+      ],
+      [
+        -2.1024000000000003,
+        1.5414432
+      ],
+      [
+        -2.101066666666667,
+        1.5348282074074073
+      ],
+      [
+        -2.1002666666666667,
+        1.5276981925925925
+      ],
+      [
+        -2.1,
+        1.52
+      ],
+      [
+        -2.1,
+        1.204
+      ]
+    ],
+    "preserved_lower_face_outline_xy": [
+      [
+        -5.72445,
+        1.94
+      ],
+      [
+        -5.724891,
+        1.939817
+      ],
+      [
+        -5.725333,
+        1.939634
+      ],
+      [
+        -5.725516,
+        1.939192
+      ],
+      [
+        -5.7257,
+        1.93875
+      ],
+      [
+        -5.7257,
+        1.795
+      ],
+      [
+        -5.7257,
+        1.65125
+      ],
+      [
+        -5.725518,
+        1.650791
+      ],
+      [
+        -5.725336,
+        1.650331
+      ],
+      [
+        -5.724896,
+        1.650108
+      ],
+      [
+        -5.724455,
+        1.649885
+      ],
+      [
+        -5.703693,
+        1.647968
+      ],
+      [
+        -5.68293,
+        1.646051
+      ],
+      [
+        -5.661545,
+        1.644116
+      ],
+      [
+        -5.64016,
+        1.642182
+      ],
+      [
+        -5.618775,
+        1.640269
+      ],
+      [
+        -5.59739,
+        1.638357
+      ],
+      [
+        -5.576005,
+        1.636451
+      ],
+      [
+        -5.55462,
+        1.634544
+      ],
+      [
+        -5.533235,
+        1.632627
+      ],
+      [
+        -5.51185,
+        1.630709
+      ],
+      [
+        -5.490465,
+        1.628763
+      ],
+      [
+        -5.46908,
+        1.626817
+      ],
+      [
+        -5.447695,
+        1.624825
+      ],
+      [
+        -5.42631,
+        1.622834
+      ],
+      [
+        -5.404925,
+        1.62078
+      ],
+      [
+        -5.38354,
+        1.618726
+      ],
+      [
+        -5.362155,
+        1.616593
+      ],
+      [
+        -5.34077,
+        1.614459
+      ],
+      [
+        -5.319385,
+        1.61223
+      ],
+      [
+        -5.298,
+        1.61
+      ],
+      [
+        -5.268425,
+        1.606762
+      ],
+      [
+        -5.23885,
+        1.603523
+      ],
+      [
+        -5.209275,
+        1.600134
+      ],
+      [
+        -5.1797,
+        1.596745
+      ],
+      [
+        -5.150125,
+        1.593218
+      ],
+      [
+        -5.12055,
+        1.589692
+      ],
+      [
+        -5.090975,
+        1.586043
+      ],
+      [
+        -5.0614,
+        1.582393
+      ],
+      [
+        -5.031825,
+        1.578635
+      ],
+      [
+        -5.00225,
+        1.574876
+      ],
+      [
+        -4.972675,
+        1.571023
+      ],
+      [
+        -4.9431,
+        1.567169
+      ],
+      [
+        -4.913525,
+        1.563235
+      ],
+      [
+        -4.88395,
+        1.5593
+      ],
+      [
+        -4.854375,
+        1.555299
+      ],
+      [
+        -4.8248,
+        1.551297
+      ],
+      [
+        -4.795225,
+        1.547242
+      ],
+      [
+        -4.76565,
+        1.543187
+      ],
+      [
+        -4.736075,
+        1.539094
+      ],
+      [
+        -4.7065,
+        1.535
+      ],
+      [
+        -4.667825,
+        1.529564
+      ],
+      [
+        -4.62915,
+        1.524129
+      ],
+      [
+        -4.590475,
+        1.518568
+      ],
+      [
+        -4.5518,
+        1.513007
+      ],
+      [
+        -4.513125,
+        1.507321
+      ],
+      [
+        -4.47445,
+        1.501635
+      ],
+      [
+        -4.435775,
+        1.495823
+      ],
+      [
+        -4.3971,
+        1.490011
+      ],
+      [
+        -4.358425,
+        1.484074
+      ],
+      [
+        -4.31975,
+        1.478137
+      ],
+      [
+        -4.281075,
+        1.472074
+      ],
+      [
+        -4.2424,
+        1.466012
+      ],
+      [
+        -4.203725,
+        1.459823
+      ],
+      [
+        -4.16505,
+        1.453635
+      ],
+      [
+        -4.126375,
+        1.447322
+      ],
+      [
+        -4.0877,
+        1.441008
+      ],
+      [
+        -4.049025,
+        1.434569
+      ],
+      [
+        -4.01035,
+        1.42813
+      ],
+      [
+        -3.971675,
+        1.421565
+      ],
+      [
+        -3.933,
+        1.415
+      ],
+      [
+        -3.898875,
+        1.409028
+      ],
+      [
+        -3.86475,
+        1.403057
+      ],
+      [
+        -3.830625,
+        1.396863
+      ],
+      [
+        -3.7965,
+        1.390669
+      ],
+      [
+        -3.762375,
+        1.384293
+      ],
+      [
+        -3.72825,
+        1.377917
+      ],
+      [
+        -3.694125,
+        1.371398
+      ],
+      [
+        -3.66,
+        1.364878
+      ],
+      [
+        -3.625875,
+        1.358254
+      ],
+      [
+        -3.59175,
+        1.35163
+      ],
+      [
+        -3.557625,
+        1.344941
+      ],
+      [
+        -3.5235,
+        1.338252
+      ],
+      [
+        -3.489375,
+        1.331537
+      ],
+      [
+        -3.45525,
+        1.324822
+      ],
+      [
+        -3.421125,
+        1.31812
+      ],
+      [
+        -3.387,
+        1.311417
+      ],
+      [
+        -3.352875,
+        1.304767
+      ],
+      [
+        -3.31875,
+        1.298117
+      ],
+      [
+        -3.284625,
+        1.291559
+      ],
+      [
+        -3.2505,
+        1.285
+      ],
+      [
+        -3.228992,
+        1.281282
+      ],
+      [
+        -3.207484,
+        1.277564
+      ],
+      [
+        -3.186225,
+        1.273883
+      ],
+      [
+        -3.164966,
+        1.270203
+      ],
+      [
+        -3.144015,
+        1.266517
+      ],
+      [
+        -3.123065,
+        1.262832
+      ],
+      [
+        -3.102481,
+        1.259101
+      ],
+      [
+        -3.081897,
+        1.25537
+      ],
+      [
+        -3.06174,
+        1.251553
+      ],
+      [
+        -3.041583,
+        1.247735
+      ],
+      [
+        -3.021912,
+        1.243789
+      ],
+      [
+        -3.002241,
+        1.239844
+      ],
+      [
+        -2.983114,
+        1.235729
+      ],
+      [
+        -2.963988,
+        1.231614
+      ],
+      [
+        -2.945466,
+        1.227288
+      ],
+      [
+        -2.926944,
+        1.222963
+      ],
+      [
+        -2.909086,
+        1.218386
+      ],
+      [
+        -2.891228,
+        1.213809
+      ],
+      [
+        -2.874092,
+        1.208938
+      ],
+      [
+        -2.856956,
+        1.204068
+      ],
+      [
+        -2.840603,
+        1.198864
+      ],
+      [
+        -2.82425,
+        1.19366
+      ],
+      [
+        -2.808737,
+        1.18808
+      ],
+      [
+        -2.793225,
+        1.1825
+      ],
+      [
+        -2.778613,
+        1.176504
+      ],
+      [
+        -2.764002,
+        1.170507
+      ],
+      [
+        -2.749692,
+        1.164053
+      ],
+      [
+        -2.735382,
+        1.157598
+      ],
+      [
+        -2.7215,
+        1.150645
+      ],
+      [
+        -2.707617,
+        1.143691
+      ],
+      [
+        -2.69492,
+        1.136198
+      ],
+      [
+        -2.682222,
+        1.128704
+      ],
+      [
+        -2.670775,
+        1.120628
+      ],
+      [
+        -2.659327,
+        1.112553
+      ],
+      [
+        -2.649195,
+        1.103854
+      ],
+      [
+        -2.639062,
+        1.095156
+      ],
+      [
+        -2.63031,
+        1.085794
+      ],
+      [
+        -2.621558,
+        1.076432
+      ],
+      [
+        -2.614251,
+        1.066364
+      ],
+      [
+        -2.606945,
+        1.056296
+      ],
+      [
+        -2.601148,
+        1.045482
+      ],
+      [
+        -2.595351,
+        1.034668
+      ],
+      [
+        -2.591131,
+        1.023066
+      ],
+      [
+        -2.58691,
+        1.011464
+      ],
+      [
+        -2.584329,
+        0.999033
+      ],
+      [
+        -2.581749,
+        0.986602
+      ],
+      [
+        -2.580875,
+        0.973301
+      ],
+      [
+        -2.58,
+        0.96
+      ],
+      [
+        -2.58,
+        0.795625
+      ],
+      [
+        -2.58,
+        0.63125
+      ],
+      [
+        -2.579817,
+        0.630808
+      ],
+      [
+        -2.579633,
+        0.630366
+      ],
+      [
+        -2.579192,
+        0.630183
+      ],
+      [
+        -2.57875,
+        0.63
+      ],
+      [
+        -2.34,
+        0.63
+      ],
+      [
+        -2.10125,
+        0.63
+      ],
+      [
+        -2.100808,
+        0.630183
+      ],
+      [
+        -2.100366,
+        0.630366
+      ]
+    ],
+    "rear_vertical_x": -2.1,
+    "rear_vertical_y": [
+      1.204,
+      1.52
+    ],
+    "rear_to_deck_angle_degrees": 90,
+    "whole_beam_uniform_thickening": false,
+    "scope": "restore missing rear web depth by replacing diagonal cut with vertical return; do not change nose/deck thickness",
+    "dimensions_are_visual_estimates": true,
+    "audit": [
+      {
+        "primitive": 7,
+        "action": "rebuild outer web upper profile; original lower face contour retained"
+      },
+      {
+        "primitive": 9,
+        "action": "rebuild outer web upper profile; original lower face contour retained"
+      },
+      {
+        "primitive": 12,
+        "removed": [
+          {
+            "kind": "inner web",
+            "triangles": 956,
+            "bounds": [
+              [
+                -5.7256999015808105,
+                0.6299999952316284,
+                -0.6450400352478027
+              ],
+              [
+                -2.0999999046325684,
+                1.940000057220459,
+                -0.6349599957466125
+              ]
+            ]
+          },
+          {
+            "kind": "inner web",
+            "triangles": 956,
+            "bounds": [
+              [
+                -5.7256999015808105,
+                0.6299999952316284,
+                0.6349599957466125
+              ],
+              [
+                -2.0999999046325684,
+                1.940000057220459,
+                0.6450400352478027
+              ]
+            ]
+          },
+          {
+            "kind": "upper flange",
+            "triangles": 2716,
+            "bounds": [
+              [
+                -5.714000225067139,
+                1.2098827362060547,
+                -0.8199999928474426
+              ],
+              [
+                -2.0999999046325684,
+                1.940000057220459,
+                -0.6349999904632568
+              ]
+            ]
+          },
+          {
+            "kind": "upper flange",
+            "triangles": 2716,
+            "bounds": [
+              [
+                -5.714000225067139,
+                1.2098827362060547,
+                0.6349999904632568
+              ],
+              [
+                -2.0999999046325684,
+                1.940000057220459,
+                0.8199999928474426
+              ]
+            ]
+          }
+        ],
+        "preserved_triangles": 3972,
+        "new_web_outline_xy": [
+          [
+            -5.72445,
+            1.94
+          ],
+          [
+            -5.724891,
+            1.939817
+          ],
+          [
+            -5.725333,
+            1.939634
+          ],
+          [
+            -5.725516,
+            1.939192
+          ],
+          [
+            -5.7257,
+            1.93875
+          ],
+          [
+            -5.7257,
+            1.795
+          ],
+          [
+            -5.7257,
+            1.65125
+          ],
+          [
+            -5.725518,
+            1.650791
+          ],
+          [
+            -5.725336,
+            1.650331
+          ],
+          [
+            -5.724896,
+            1.650108
+          ],
+          [
+            -5.724455,
+            1.649885
+          ],
+          [
+            -5.703693,
+            1.647968
+          ],
+          [
+            -5.68293,
+            1.646051
+          ],
+          [
+            -5.661545,
+            1.644116
+          ],
+          [
+            -5.64016,
+            1.642182
+          ],
+          [
+            -5.618775,
+            1.640269
+          ],
+          [
+            -5.59739,
+            1.638357
+          ],
+          [
+            -5.576005,
+            1.636451
+          ],
+          [
+            -5.55462,
+            1.634544
+          ],
+          [
+            -5.533235,
+            1.632627
+          ],
+          [
+            -5.51185,
+            1.630709
+          ],
+          [
+            -5.490465,
+            1.628763
+          ],
+          [
+            -5.46908,
+            1.626817
+          ],
+          [
+            -5.447695,
+            1.624825
+          ],
+          [
+            -5.42631,
+            1.622834
+          ],
+          [
+            -5.404925,
+            1.62078
+          ],
+          [
+            -5.38354,
+            1.618726
+          ],
+          [
+            -5.362155,
+            1.616593
+          ],
+          [
+            -5.34077,
+            1.614459
+          ],
+          [
+            -5.319385,
+            1.61223
+          ],
+          [
+            -5.298,
+            1.61
+          ],
+          [
+            -5.268425,
+            1.606762
+          ],
+          [
+            -5.23885,
+            1.603523
+          ],
+          [
+            -5.209275,
+            1.600134
+          ],
+          [
+            -5.1797,
+            1.596745
+          ],
+          [
+            -5.150125,
+            1.593218
+          ],
+          [
+            -5.12055,
+            1.589692
+          ],
+          [
+            -5.090975,
+            1.586043
+          ],
+          [
+            -5.0614,
+            1.582393
+          ],
+          [
+            -5.031825,
+            1.578635
+          ],
+          [
+            -5.00225,
+            1.574876
+          ],
+          [
+            -4.972675,
+            1.571023
+          ],
+          [
+            -4.9431,
+            1.567169
+          ],
+          [
+            -4.913525,
+            1.563235
+          ],
+          [
+            -4.88395,
+            1.5593
+          ],
+          [
+            -4.854375,
+            1.555299
+          ],
+          [
+            -4.8248,
+            1.551297
+          ],
+          [
+            -4.795225,
+            1.547242
+          ],
+          [
+            -4.76565,
+            1.543187
+          ],
+          [
+            -4.736075,
+            1.539094
+          ],
+          [
+            -4.7065,
+            1.535
+          ],
+          [
+            -4.667825,
+            1.529564
+          ],
+          [
+            -4.62915,
+            1.524129
+          ],
+          [
+            -4.590475,
+            1.518568
+          ],
+          [
+            -4.5518,
+            1.513007
+          ],
+          [
+            -4.513125,
+            1.507321
+          ],
+          [
+            -4.47445,
+            1.501635
+          ],
+          [
+            -4.435775,
+            1.495823
+          ],
+          [
+            -4.3971,
+            1.490011
+          ],
+          [
+            -4.358425,
+            1.484074
+          ],
+          [
+            -4.31975,
+            1.478137
+          ],
+          [
+            -4.281075,
+            1.472074
+          ],
+          [
+            -4.2424,
+            1.466012
+          ],
+          [
+            -4.203725,
+            1.459823
+          ],
+          [
+            -4.16505,
+            1.453635
+          ],
+          [
+            -4.126375,
+            1.447322
+          ],
+          [
+            -4.0877,
+            1.441008
+          ],
+          [
+            -4.049025,
+            1.434569
+          ],
+          [
+            -4.01035,
+            1.42813
+          ],
+          [
+            -3.971675,
+            1.421565
+          ],
+          [
+            -3.933,
+            1.415
+          ],
+          [
+            -3.898875,
+            1.409028
+          ],
+          [
+            -3.86475,
+            1.403057
+          ],
+          [
+            -3.830625,
+            1.396863
+          ],
+          [
+            -3.7965,
+            1.390669
+          ],
+          [
+            -3.762375,
+            1.384293
+          ],
+          [
+            -3.72825,
+            1.377917
+          ],
+          [
+            -3.694125,
+            1.371398
+          ],
+          [
+            -3.66,
+            1.364878
+          ],
+          [
+            -3.625875,
+            1.358254
+          ],
+          [
+            -3.59175,
+            1.35163
+          ],
+          [
+            -3.557625,
+            1.344941
+          ],
+          [
+            -3.5235,
+            1.338252
+          ],
+          [
+            -3.489375,
+            1.331537
+          ],
+          [
+            -3.45525,
+            1.324822
+          ],
+          [
+            -3.421125,
+            1.31812
+          ],
+          [
+            -3.387,
+            1.311417
+          ],
+          [
+            -3.352875,
+            1.304767
+          ],
+          [
+            -3.31875,
+            1.298117
+          ],
+          [
+            -3.284625,
+            1.291559
+          ],
+          [
+            -3.2505,
+            1.285
+          ],
+          [
+            -3.228992,
+            1.281282
+          ],
+          [
+            -3.207484,
+            1.277564
+          ],
+          [
+            -3.186225,
+            1.273883
+          ],
+          [
+            -3.164966,
+            1.270203
+          ],
+          [
+            -3.144015,
+            1.266517
+          ],
+          [
+            -3.123065,
+            1.262832
+          ],
+          [
+            -3.102481,
+            1.259101
+          ],
+          [
+            -3.081897,
+            1.25537
+          ],
+          [
+            -3.06174,
+            1.251553
+          ],
+          [
+            -3.041583,
+            1.247735
+          ],
+          [
+            -3.021912,
+            1.243789
+          ],
+          [
+            -3.002241,
+            1.239844
+          ],
+          [
+            -2.983114,
+            1.235729
+          ],
+          [
+            -2.963988,
+            1.231614
+          ],
+          [
+            -2.945466,
+            1.227288
+          ],
+          [
+            -2.926944,
+            1.222963
+          ],
+          [
+            -2.909086,
+            1.218386
+          ],
+          [
+            -2.891228,
+            1.213809
+          ],
+          [
+            -2.874092,
+            1.208938
+          ],
+          [
+            -2.856956,
+            1.204068
+          ],
+          [
+            -2.840603,
+            1.198864
+          ],
+          [
+            -2.82425,
+            1.19366
+          ],
+          [
+            -2.808737,
+            1.18808
+          ],
+          [
+            -2.793225,
+            1.1825
+          ],
+          [
+            -2.778613,
+            1.176504
+          ],
+          [
+            -2.764002,
+            1.170507
+          ],
+          [
+            -2.749692,
+            1.164053
+          ],
+          [
+            -2.735382,
+            1.157598
+          ],
+          [
+            -2.7215,
+            1.150645
+          ],
+          [
+            -2.707617,
+            1.143691
+          ],
+          [
+            -2.69492,
+            1.136198
+          ],
+          [
+            -2.682222,
+            1.128704
+          ],
+          [
+            -2.670775,
+            1.120628
+          ],
+          [
+            -2.659327,
+            1.112553
+          ],
+          [
+            -2.649195,
+            1.103854
+          ],
+          [
+            -2.639062,
+            1.095156
+          ],
+          [
+            -2.63031,
+            1.085794
+          ],
+          [
+            -2.621558,
+            1.076432
+          ],
+          [
+            -2.614251,
+            1.066364
+          ],
+          [
+            -2.606945,
+            1.056296
+          ],
+          [
+            -2.601148,
+            1.045482
+          ],
+          [
+            -2.595351,
+            1.034668
+          ],
+          [
+            -2.591131,
+            1.023066
+          ],
+          [
+            -2.58691,
+            1.011464
+          ],
+          [
+            -2.584329,
+            0.999033
+          ],
+          [
+            -2.581749,
+            0.986602
+          ],
+          [
+            -2.580875,
+            0.973301
+          ],
+          [
+            -2.58,
+            0.96
+          ],
+          [
+            -2.58,
+            0.795625
+          ],
+          [
+            -2.58,
+            0.63125
+          ],
+          [
+            -2.579817,
+            0.630808
+          ],
+          [
+            -2.579633,
+            0.630366
+          ],
+          [
+            -2.579192,
+            0.630183
+          ],
+          [
+            -2.57875,
+            0.63
+          ],
+          [
+            -2.34,
+            0.63
+          ],
+          [
+            -2.10125,
+            0.63
+          ],
+          [
+            -2.100808,
+            0.630183
+          ],
+          [
+            -2.100366,
+            0.630366
+          ],
+          [
+            -2.1,
+            0.630366
+          ],
+          [
+            -2.1,
+            1.204
+          ],
+          [
+            -2.1,
+            1.52
+          ],
+          [
+            -2.1002666666666667,
+            1.5276981925925925
+          ],
+          [
+            -2.101066666666667,
+            1.5348282074074073
+          ],
+          [
+            -2.1024000000000003,
+            1.5414432
+          ],
+          [
+            -2.1042666666666667,
+            1.5475963259259262
+          ],
+          [
+            -2.106666666666667,
+            1.5533407407407407
+          ],
+          [
+            -2.1096,
+            1.5587296000000002
+          ],
+          [
+            -2.1130666666666666,
+            1.5638160592592594
+          ],
+          [
+            -2.1170666666666667,
+            1.568653274074074
+          ],
+          [
+            -2.1216,
+            1.5732944
+          ],
+          [
+            -2.1266666666666674,
+            1.5777925925925929
+          ],
+          [
+            -2.1322666666666676,
+            1.582201007407408
+          ],
+          [
+            -2.1384000000000003,
+            1.5865728000000006
+          ],
+          [
+            -2.145066666666667,
+            1.5909611259259262
+          ],
+          [
+            -2.1522666666666668,
+            1.595419140740741
+          ],
+          [
+            -2.16,
+            1.6
+          ],
+          [
+            -2.192,
+            1.618661274074074
+          ],
+          [
+            -2.224,
+            1.6373248592592593
+          ],
+          [
+            -2.256,
+            1.6559904
+          ],
+          [
+            -2.288,
+            1.674657540740741
+          ],
+          [
+            -2.3200000000000003,
+            1.693325925925926
+          ],
+          [
+            -2.3520000000000003,
+            1.7119952
+          ],
+          [
+            -2.384,
+            1.7306650074074075
+          ],
+          [
+            -2.4160000000000004,
+            1.7493349925925927
+          ],
+          [
+            -2.448,
+            1.7680048000000002
+          ],
+          [
+            -2.4800000000000004,
+            1.7866740740740745
+          ],
+          [
+            -2.512000000000001,
+            1.8053424592592595
+          ],
+          [
+            -2.544000000000001,
+            1.8240096000000001
+          ],
+          [
+            -2.576,
+            1.842675140740741
+          ],
+          [
+            -2.6080000000000005,
+            1.861338725925926
+          ],
+          [
+            -2.64,
+            1.88
+          ],
+          [
+            -2.6518755555555558,
+            1.8868622222222222
+          ],
+          [
+            -2.663537777777778,
+            1.893431111111111
+          ],
+          [
+            -2.67504,
+            1.89968
+          ],
+          [
+            -2.6864355555555557,
+            1.9055822222222223
+          ],
+          [
+            -2.6977777777777776,
+            1.911111111111111
+          ],
+          [
+            -2.7091200000000004,
+            1.9162400000000004
+          ],
+          [
+            -2.7205155555555556,
+            1.9209422222222219
+          ],
+          [
+            -2.732017777777778,
+            1.925191111111111
+          ],
+          [
+            -2.7436800000000003,
+            1.92896
+          ],
+          [
+            -2.755555555555556,
+            1.9322222222222223
+          ],
+          [
+            -2.7676977777777783,
+            1.9349511111111115
+          ],
+          [
+            -2.7801600000000004,
+            1.9371200000000002
+          ],
+          [
+            -2.792995555555556,
+            1.9387022222222223
+          ],
+          [
+            -2.8062577777777773,
+            1.9396711111111113
+          ],
+          [
+            -2.82,
+            1.94
+          ]
+        ]
+      },
+      {
+        "primitive": 20,
+        "action": "reconnect all six ribs to new upper outline",
+        "ribs": [
+          {
+            "side": -1,
+            "index": 0,
+            "outline_xy": [
+              [
+                -3.154420283687175,
+                1.267760734944343
+              ],
+              [
+                -2.8330921966347447,
+                1.940541417210368
+              ],
+              [
+                -2.846390628716545,
+                1.940541417210368
+              ],
+              [
+                -3.16668971689236,
+                1.269915201342257
+              ]
+            ],
+            "inner_abs_z": 0.7298400273323059,
+            "outer_abs_z": 0.815
+          },
+          {
+            "side": -1,
+            "index": 1,
+            "outline_xy": [
+              [
+                -2.9049609253380226,
+                1.2167341723722307
+              ],
+              [
+                -2.544507107550176,
+                1.8249999898892206
+              ],
+              [
+                -2.554872860340185,
+                1.8310463142957942
+              ],
+              [
+                -2.9170704715369444,
+                1.2198378454012635
+              ]
+            ],
+            "inner_abs_z": 0.7298400273323059,
+            "outer_abs_z": 0.815
+          },
+          {
+            "side": -1,
+            "index": 2,
+            "outline_xy": [
+              [
+                -2.665420312622346,
+                1.1161178072878442
+              ],
+              [
+                -2.2443996975347695,
+                1.6499118014167358
+              ],
+              [
+                -2.2548673034812223,
+                1.6560175365808465
+              ],
+              [
+                -2.675240073789037,
+                1.1230449170834382
+              ]
+            ],
+            "inner_abs_z": 0.7298400273323059,
+            "outer_abs_z": 0.815
+          },
+          {
+            "side": 1,
+            "index": 0,
+            "outline_xy": [
+              [
+                -3.154420283687175,
+                1.267760734944343
+              ],
+              [
+                -2.8330921966347447,
+                1.940541417210368
+              ],
+              [
+                -2.846390628716545,
+                1.940541417210368
+              ],
+              [
+                -3.16668971689236,
+                1.269915201342257
+              ]
+            ],
+            "inner_abs_z": 0.7298400273323059,
+            "outer_abs_z": 0.815
+          },
+          {
+            "side": 1,
+            "index": 1,
+            "outline_xy": [
+              [
+                -2.9049609253380226,
+                1.2167341723722307
+              ],
+              [
+                -2.544507107550176,
+                1.8249999898892206
+              ],
+              [
+                -2.554872860340185,
+                1.8310463142957942
+              ],
+              [
+                -2.9170704715369444,
+                1.2198378454012635
+              ]
+            ],
+            "inner_abs_z": 0.7298400273323059,
+            "outer_abs_z": 0.815
+          },
+          {
+            "side": 1,
+            "index": 2,
+            "outline_xy": [
+              [
+                -2.665420312622346,
+                1.1161178072878442
+              ],
+              [
+                -2.2443996975347695,
+                1.6499118014167358
+              ],
+              [
+                -2.2548673034812223,
+                1.6560175365808465
+              ],
+              [
+                -2.675240073789037,
+                1.1230449170834382
+              ]
+            ],
+            "inner_abs_z": 0.7298400273323059,
+            "outer_abs_z": 0.815
+          }
+        ]
+      }
+    ],
+    "lower_profile_superseded_by": "gooseneck_cad_reference"
+  },
+  "gooseneck_cad_reference": {
+    "straight_x": [
+      -5.7257,
+      -3.2
+    ],
+    "top_y": 1.94,
+    "nose_bottom_y": 1.56,
+    "web_height_start": 0.3799999999999999,
+    "web_height_at_bend": 0.46805053670373375,
+    "reference": {
+      "source": "WJ260002-07 / EHJ9400TDP-120200 鹅头",
+      "source_sha256": "67a8ea9f3d9fba3788b2e1bcc408e8e7b3a963695ce8bd0def742594e2c20002",
+      "sample_span_cad": [
+        50,
+        2000
+      ],
+      "u": [
+        0,
+        0.025,
+        0.05,
+        0.07500000000000001,
+        0.1,
+        0.125,
+        0.15000000000000002,
+        0.17500000000000002,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.30000000000000004,
+        0.325,
+        0.35000000000000003,
+        0.375,
+        0.4,
+        0.42500000000000004,
+        0.45,
+        0.47500000000000003,
+        0.5,
+        0.525,
+        0.55,
+        0.5750000000000001,
+        0.6000000000000001,
+        0.625,
+        0.65,
+        0.675,
+        0.7000000000000001,
+        0.7250000000000001,
+        0.75,
+        0.775,
+        0.8,
+        0.8250000000000001,
+        0.8500000000000001,
+        0.875,
+        0.9,
+        0.925,
+        0.9500000000000001,
+        0.9750000000000001,
+        1
+      ],
+      "height_ratio": [
+        1,
+        1.0031594191723108,
+        1.0063188383446218,
+        1.0094782575169323,
+        1.012637676689243,
+        1.0157970958615539,
+        1.0189565150338649,
+        1.0221159342061754,
+        1.0252753533784862,
+        1.028434772550797,
+        1.031594191723108,
+        1.0347536108954183,
+        1.0379130300677293,
+        1.0410724492400398,
+        1.0442318684123506,
+        1.0473912875846614,
+        1.0505507067569722,
+        1.053710125929283,
+        1.0568695451015935,
+        1.0600289642739045,
+        1.063188383446215,
+        1.066347802618526,
+        1.0695072217908366,
+        1.0726666409631476,
+        1.0758260601354581,
+        1.0789854793077691,
+        1.0821448984800797,
+        1.0853043176523907,
+        1.0884637368247012,
+        1.091623155997012,
+        1.0993825538520654,
+        1.1126154923362626,
+        1.1258484308204597,
+        1.1390813693046569,
+        1.1523143077888538,
+        1.1655472462730512,
+        1.178780184757248,
+        1.1920131232414453,
+        1.2052460617256424,
+        1.2184790002098396,
+        1.2317119386940365
+      ],
+      "scope": "relative gradual-depth reference; display adaptation, not PB240181 manufacturing dimensions",
+      "upper_flange_display_width": 0.18,
+      "upper_flange_display_thickness": 0.012,
+      "lower_flange_display_width": 0.18,
+      "lower_flange_display_thickness": 0.014,
+      "web_display_thickness": 0.008
+    },
+    "reference_applied_as": "relative web-depth trend, tangent inner arc, flange hierarchy; retain display-model width, top datum, integration and vertical return",
+    "display_section": {
+      "web": 0.008,
+      "upper_flange": 0.012,
+      "lower_flange": 0.014,
+      "flange_width": 0.18
+    },
+    "modified_primitives": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      20
+    ],
+    "upper_path_and_rear_90_degree_return_unchanged": true,
+    "lower_path_xy": [
+      [
+        -5.7257,
+        1.56
+      ],
+      [
+        -5.6625575,
+        1.558799420714522
+      ],
+      [
+        -5.599415,
+        1.5575988414290438
+      ],
+      [
+        -5.5362725,
+        1.5563982621435657
+      ],
+      [
+        -5.473129999999999,
+        1.5551976828580876
+      ],
+      [
+        -5.4099875,
+        1.5539971035726095
+      ],
+      [
+        -5.346845,
+        1.5527965242871313
+      ],
+      [
+        -5.2837024999999995,
+        1.5515959450016534
+      ],
+      [
+        -5.22056,
+        1.5503953657161753
+      ],
+      [
+        -5.1574175,
+        1.5491947864306972
+      ],
+      [
+        -5.094275,
+        1.547994207145219
+      ],
+      [
+        -5.0311325,
+        1.5467936278597412
+      ],
+      [
+        -4.9679899999999995,
+        1.545593048574263
+      ],
+      [
+        -4.9048475,
+        1.544392469288785
+      ],
+      [
+        -4.841705,
+        1.5431918900033068
+      ],
+      [
+        -4.7785625,
+        1.5419913107178287
+      ],
+      [
+        -4.71542,
+        1.5407907314323506
+      ],
+      [
+        -4.6522775,
+        1.5395901521468724
+      ],
+      [
+        -4.589135,
+        1.5383895728613945
+      ],
+      [
+        -4.5259925,
+        1.5371889935759164
+      ],
+      [
+        -4.4628499999999995,
+        1.5359884142904383
+      ],
+      [
+        -4.3997075,
+        1.5347878350049602
+      ],
+      [
+        -4.336565,
+        1.5335872557194823
+      ],
+      [
+        -4.2734225,
+        1.532386676434004
+      ],
+      [
+        -4.21028,
+        1.531186097148526
+      ],
+      [
+        -4.1471374999999995,
+        1.529985517863048
+      ],
+      [
+        -4.083995,
+        1.5287849385775698
+      ],
+      [
+        -4.0208525,
+        1.5275843592920917
+      ],
+      [
+        -3.9577099999999996,
+        1.5263837800066136
+      ],
+      [
+        -3.8945675,
+        1.5251832007211354
+      ],
+      [
+        -3.8314250000000003,
+        1.5222346295362152
+      ],
+      [
+        -3.7682824999999998,
+        1.5172061129122203
+      ],
+      [
+        -3.70514,
+        1.5121775962882253
+      ],
+      [
+        -3.6419975,
+        1.5071490796642304
+      ],
+      [
+        -3.578855,
+        1.5021205630402357
+      ],
+      [
+        -3.5157125000000002,
+        1.4970920464162405
+      ],
+      [
+        -3.45257,
+        1.4920635297922458
+      ],
+      [
+        -3.3894275,
+        1.4870350131682508
+      ],
+      [
+        -3.326285,
+        1.482006496544256
+      ],
+      [
+        -3.2631425,
+        1.4769779799202611
+      ],
+      [
+        -3.2,
+        1.4719494632962662
+      ],
+      [
+        -3.189557876586914,
+        1.4709268030233762
+      ],
+      [
+        -3.178865356445313,
+        1.4695070137002633
+      ],
+      [
+        -3.16793571472168,
+        1.4676985945819059
+      ],
+      [
+        -3.1567822265625,
+        1.465510044923282
+      ],
+      [
+        -3.145418167114258,
+        1.4629498639793705
+      ],
+      [
+        -3.1338568115234375,
+        1.4600265510051493
+      ],
+      [
+        -3.122111434936523,
+        1.4567486052555974
+      ],
+      [
+        -3.1101953125,
+        1.4531245259856922
+      ],
+      [
+        -3.098121719360351,
+        1.4491628124504128
+      ],
+      [
+        -3.0859039306640628,
+        1.444871963904737
+      ],
+      [
+        -3.073555221557617,
+        1.4402604796036436
+      ],
+      [
+        -3.0610888671875,
+        1.4353368588021107
+      ],
+      [
+        -3.0485181427001953,
+        1.430109600755117
+      ],
+      [
+        -3.0358563232421876,
+        1.4245872047176404
+      ],
+      [
+        -3.023116683959961,
+        1.4187781699446598
+      ],
+      [
+        -3.0103125000000004,
+        1.4126909956911529
+      ],
+      [
+        -2.9974570465087895,
+        1.4063341812120984
+      ],
+      [
+        -2.9845635986328123,
+        1.3997162257624747
+      ],
+      [
+        -2.9716454315185548,
+        1.3928456285972601
+      ],
+      [
+        -2.9587158203125,
+        1.385730888971433
+      ],
+      [
+        -2.945788040161133,
+        1.3783805061399717
+      ],
+      [
+        -2.9328753662109373,
+        1.3708029793578544
+      ],
+      [
+        -2.919991073608398,
+        1.3630068078800595
+      ],
+      [
+        -2.9071484375,
+        1.3550004909615656
+      ],
+      [
+        -2.8943607330322267,
+        1.346792527857351
+      ],
+      [
+        -2.8816412353515624,
+        1.338391417822394
+      ],
+      [
+        -2.869003219604492,
+        1.3298056601116726
+      ],
+      [
+        -2.8564599609375,
+        1.3210437539801656
+      ],
+      [
+        -2.8440247344970704,
+        1.312114198682851
+      ],
+      [
+        -2.8317108154296875,
+        1.3030254934747076
+      ],
+      [
+        -2.819531478881836,
+        1.2937861376107134
+      ],
+      [
+        -2.8075,
+        1.2844046303458474
+      ],
+      [
+        -2.7956296539306638,
+        1.2748894709350869
+      ],
+      [
+        -2.7839337158203126,
+        1.2652491586334107
+      ],
+      [
+        -2.7724254608154295,
+        1.2554921926957976
+      ],
+      [
+        -2.7611181640625,
+        1.2456270723772254
+      ],
+      [
+        -2.7500251007080077,
+        1.2356622969326725
+      ],
+      [
+        -2.7391595458984375,
+        1.2256063656171174
+      ],
+      [
+        -2.7285347747802735,
+        1.2154677776855387
+      ],
+      [
+        -2.7181640625,
+        1.2052550323929143
+      ],
+      [
+        -2.708060684204101,
+        1.194976628994223
+      ],
+      [
+        -2.6982379150390625,
+        1.1846410667444427
+      ],
+      [
+        -2.688709030151367,
+        1.174256844898552
+      ],
+      [
+        -2.6794873046875,
+        1.1638324627115293
+      ],
+      [
+        -2.6705860137939452,
+        1.1533764194383527
+      ],
+      [
+        -2.6620184326171876,
+        1.1428972143340008
+      ],
+      [
+        -2.653797836303711,
+        1.132403346653452
+      ],
+      [
+        -2.6459374999999996,
+        1.1219033156516842
+      ],
+      [
+        -2.638450698852539,
+        1.1114056205836764
+      ],
+      [
+        -2.6313507080078127,
+        1.1009187607044066
+      ],
+      [
+        -2.6246508026123045,
+        1.0904512352688531
+      ],
+      [
+        -2.6183642578125,
+        1.0800115435319944
+      ],
+      [
+        -2.612504348754883,
+        1.0696081847488086
+      ],
+      [
+        -2.6070843505859376,
+        1.0592496581742745
+      ],
+      [
+        -2.6021175384521484,
+        1.0489444630633702
+      ],
+      [
+        -2.5976171875,
+        1.0387010986710739
+      ],
+      [
+        -2.5935965728759767,
+        1.0285280642523642
+      ],
+      [
+        -2.5900689697265626,
+        1.0184338590622193
+      ],
+      [
+        -2.5870476531982423,
+        1.0084269823556176
+      ],
+      [
+        -2.5845458984375,
+        0.9985159333875375
+      ],
+      [
+        -2.58257698059082,
+        0.9887092114129573
+      ],
+      [
+        -2.5811541748046873,
+        0.9790153156868555
+      ],
+      [
+        -2.580290756225586,
+        0.9694427454642103
+      ],
+      [
+        -2.58,
+        0.96
+      ],
+      [
+        -2.58,
+        0.63
+      ],
+      [
+        -2.1,
+        0.63
+      ]
+    ],
+    "new_web_outline_xy": [
+      [
+        -5.7257,
+        1.56
+      ],
+      [
+        -5.6625575,
+        1.558799420714522
+      ],
+      [
+        -5.599415,
+        1.5575988414290438
+      ],
+      [
+        -5.5362725,
+        1.5563982621435657
+      ],
+      [
+        -5.473129999999999,
+        1.5551976828580876
+      ],
+      [
+        -5.4099875,
+        1.5539971035726095
+      ],
+      [
+        -5.346845,
+        1.5527965242871313
+      ],
+      [
+        -5.2837024999999995,
+        1.5515959450016534
+      ],
+      [
+        -5.22056,
+        1.5503953657161753
+      ],
+      [
+        -5.1574175,
+        1.5491947864306972
+      ],
+      [
+        -5.094275,
+        1.547994207145219
+      ],
+      [
+        -5.0311325,
+        1.5467936278597412
+      ],
+      [
+        -4.9679899999999995,
+        1.545593048574263
+      ],
+      [
+        -4.9048475,
+        1.544392469288785
+      ],
+      [
+        -4.841705,
+        1.5431918900033068
+      ],
+      [
+        -4.7785625,
+        1.5419913107178287
+      ],
+      [
+        -4.71542,
+        1.5407907314323506
+      ],
+      [
+        -4.6522775,
+        1.5395901521468724
+      ],
+      [
+        -4.589135,
+        1.5383895728613945
+      ],
+      [
+        -4.5259925,
+        1.5371889935759164
+      ],
+      [
+        -4.4628499999999995,
+        1.5359884142904383
+      ],
+      [
+        -4.3997075,
+        1.5347878350049602
+      ],
+      [
+        -4.336565,
+        1.5335872557194823
+      ],
+      [
+        -4.2734225,
+        1.532386676434004
+      ],
+      [
+        -4.21028,
+        1.531186097148526
+      ],
+      [
+        -4.1471374999999995,
+        1.529985517863048
+      ],
+      [
+        -4.083995,
+        1.5287849385775698
+      ],
+      [
+        -4.0208525,
+        1.5275843592920917
+      ],
+      [
+        -3.9577099999999996,
+        1.5263837800066136
+      ],
+      [
+        -3.8945675,
+        1.5251832007211354
+      ],
+      [
+        -3.8314250000000003,
+        1.5222346295362152
+      ],
+      [
+        -3.7682824999999998,
+        1.5172061129122203
+      ],
+      [
+        -3.70514,
+        1.5121775962882253
+      ],
+      [
+        -3.6419975,
+        1.5071490796642304
+      ],
+      [
+        -3.578855,
+        1.5021205630402357
+      ],
+      [
+        -3.5157125000000002,
+        1.4970920464162405
+      ],
+      [
+        -3.45257,
+        1.4920635297922458
+      ],
+      [
+        -3.3894275,
+        1.4870350131682508
+      ],
+      [
+        -3.326285,
+        1.482006496544256
+      ],
+      [
+        -3.2631425,
+        1.4769779799202611
+      ],
+      [
+        -3.2,
+        1.4719494632962662
+      ],
+      [
+        -3.189557876586914,
+        1.4709268030233762
+      ],
+      [
+        -3.178865356445313,
+        1.4695070137002633
+      ],
+      [
+        -3.16793571472168,
+        1.4676985945819059
+      ],
+      [
+        -3.1567822265625,
+        1.465510044923282
+      ],
+      [
+        -3.145418167114258,
+        1.4629498639793705
+      ],
+      [
+        -3.1338568115234375,
+        1.4600265510051493
+      ],
+      [
+        -3.122111434936523,
+        1.4567486052555974
+      ],
+      [
+        -3.1101953125,
+        1.4531245259856922
+      ],
+      [
+        -3.098121719360351,
+        1.4491628124504128
+      ],
+      [
+        -3.0859039306640628,
+        1.444871963904737
+      ],
+      [
+        -3.073555221557617,
+        1.4402604796036436
+      ],
+      [
+        -3.0610888671875,
+        1.4353368588021107
+      ],
+      [
+        -3.0485181427001953,
+        1.430109600755117
+      ],
+      [
+        -3.0358563232421876,
+        1.4245872047176404
+      ],
+      [
+        -3.023116683959961,
+        1.4187781699446598
+      ],
+      [
+        -3.0103125000000004,
+        1.4126909956911529
+      ],
+      [
+        -2.9974570465087895,
+        1.4063341812120984
+      ],
+      [
+        -2.9845635986328123,
+        1.3997162257624747
+      ],
+      [
+        -2.9716454315185548,
+        1.3928456285972601
+      ],
+      [
+        -2.9587158203125,
+        1.385730888971433
+      ],
+      [
+        -2.945788040161133,
+        1.3783805061399717
+      ],
+      [
+        -2.9328753662109373,
+        1.3708029793578544
+      ],
+      [
+        -2.919991073608398,
+        1.3630068078800595
+      ],
+      [
+        -2.9071484375,
+        1.3550004909615656
+      ],
+      [
+        -2.8943607330322267,
+        1.346792527857351
+      ],
+      [
+        -2.8816412353515624,
+        1.338391417822394
+      ],
+      [
+        -2.869003219604492,
+        1.3298056601116726
+      ],
+      [
+        -2.8564599609375,
+        1.3210437539801656
+      ],
+      [
+        -2.8440247344970704,
+        1.312114198682851
+      ],
+      [
+        -2.8317108154296875,
+        1.3030254934747076
+      ],
+      [
+        -2.819531478881836,
+        1.2937861376107134
+      ],
+      [
+        -2.8075,
+        1.2844046303458474
+      ],
+      [
+        -2.7956296539306638,
+        1.2748894709350869
+      ],
+      [
+        -2.7839337158203126,
+        1.2652491586334107
+      ],
+      [
+        -2.7724254608154295,
+        1.2554921926957976
+      ],
+      [
+        -2.7611181640625,
+        1.2456270723772254
+      ],
+      [
+        -2.7500251007080077,
+        1.2356622969326725
+      ],
+      [
+        -2.7391595458984375,
+        1.2256063656171174
+      ],
+      [
+        -2.7285347747802735,
+        1.2154677776855387
+      ],
+      [
+        -2.7181640625,
+        1.2052550323929143
+      ],
+      [
+        -2.708060684204101,
+        1.194976628994223
+      ],
+      [
+        -2.6982379150390625,
+        1.1846410667444427
+      ],
+      [
+        -2.688709030151367,
+        1.174256844898552
+      ],
+      [
+        -2.6794873046875,
+        1.1638324627115293
+      ],
+      [
+        -2.6705860137939452,
+        1.1533764194383527
+      ],
+      [
+        -2.6620184326171876,
+        1.1428972143340008
+      ],
+      [
+        -2.653797836303711,
+        1.132403346653452
+      ],
+      [
+        -2.6459374999999996,
+        1.1219033156516842
+      ],
+      [
+        -2.638450698852539,
+        1.1114056205836764
+      ],
+      [
+        -2.6313507080078127,
+        1.1009187607044066
+      ],
+      [
+        -2.6246508026123045,
+        1.0904512352688531
+      ],
+      [
+        -2.6183642578125,
+        1.0800115435319944
+      ],
+      [
+        -2.612504348754883,
+        1.0696081847488086
+      ],
+      [
+        -2.6070843505859376,
+        1.0592496581742745
+      ],
+      [
+        -2.6021175384521484,
+        1.0489444630633702
+      ],
+      [
+        -2.5976171875,
+        1.0387010986710739
+      ],
+      [
+        -2.5935965728759767,
+        1.0285280642523642
+      ],
+      [
+        -2.5900689697265626,
+        1.0184338590622193
+      ],
+      [
+        -2.5870476531982423,
+        1.0084269823556176
+      ],
+      [
+        -2.5845458984375,
+        0.9985159333875375
+      ],
+      [
+        -2.58257698059082,
+        0.9887092114129573
+      ],
+      [
+        -2.5811541748046873,
+        0.9790153156868555
+      ],
+      [
+        -2.580290756225586,
+        0.9694427454642103
+      ],
+      [
+        -2.58,
+        0.96
+      ],
+      [
+        -2.58,
+        0.63
+      ],
+      [
+        -2.1,
+        0.63
+      ],
+      [
+        -2.1,
+        1.204
+      ],
+      [
+        -2.1,
+        1.52
+      ],
+      [
+        -2.1002666666666667,
+        1.5276981925925925
+      ],
+      [
+        -2.101066666666667,
+        1.5348282074074073
+      ],
+      [
+        -2.1024000000000003,
+        1.5414432
+      ],
+      [
+        -2.1042666666666667,
+        1.5475963259259262
+      ],
+      [
+        -2.106666666666667,
+        1.5533407407407407
+      ],
+      [
+        -2.1096,
+        1.5587296000000002
+      ],
+      [
+        -2.1130666666666666,
+        1.5638160592592594
+      ],
+      [
+        -2.1170666666666667,
+        1.568653274074074
+      ],
+      [
+        -2.1216,
+        1.5732944
+      ],
+      [
+        -2.1266666666666674,
+        1.5777925925925929
+      ],
+      [
+        -2.1322666666666676,
+        1.582201007407408
+      ],
+      [
+        -2.1384000000000003,
+        1.5865728000000006
+      ],
+      [
+        -2.145066666666667,
+        1.5909611259259262
+      ],
+      [
+        -2.1522666666666668,
+        1.595419140740741
+      ],
+      [
+        -2.16,
+        1.6
+      ],
+      [
+        -2.192,
+        1.618661274074074
+      ],
+      [
+        -2.224,
+        1.6373248592592593
+      ],
+      [
+        -2.256,
+        1.6559904
+      ],
+      [
+        -2.288,
+        1.674657540740741
+      ],
+      [
+        -2.3200000000000003,
+        1.693325925925926
+      ],
+      [
+        -2.3520000000000003,
+        1.7119952
+      ],
+      [
+        -2.384,
+        1.7306650074074075
+      ],
+      [
+        -2.4160000000000004,
+        1.7493349925925927
+      ],
+      [
+        -2.448,
+        1.7680048000000002
+      ],
+      [
+        -2.4800000000000004,
+        1.7866740740740745
+      ],
+      [
+        -2.512000000000001,
+        1.8053424592592595
+      ],
+      [
+        -2.544000000000001,
+        1.8240096000000001
+      ],
+      [
+        -2.576,
+        1.842675140740741
+      ],
+      [
+        -2.6080000000000005,
+        1.861338725925926
+      ],
+      [
+        -2.64,
+        1.88
+      ],
+      [
+        -2.6518755555555558,
+        1.8868622222222222
+      ],
+      [
+        -2.663537777777778,
+        1.893431111111111
+      ],
+      [
+        -2.67504,
+        1.89968
+      ],
+      [
+        -2.6864355555555557,
+        1.9055822222222223
+      ],
+      [
+        -2.6977777777777776,
+        1.911111111111111
+      ],
+      [
+        -2.7091200000000004,
+        1.9162400000000004
+      ],
+      [
+        -2.7205155555555556,
+        1.9209422222222219
+      ],
+      [
+        -2.732017777777778,
+        1.925191111111111
+      ],
+      [
+        -2.7436800000000003,
+        1.92896
+      ],
+      [
+        -2.755555555555556,
+        1.9322222222222223
+      ],
+      [
+        -2.7676977777777783,
+        1.9349511111111115
+      ],
+      [
+        -2.7801600000000004,
+        1.9371200000000002
+      ],
+      [
+        -2.792995555555556,
+        1.9387022222222223
+      ],
+      [
+        -2.8062577777777773,
+        1.9396711111111113
+      ],
+      [
+        -2.82,
+        1.94
+      ],
+      [
+        -5.7257,
+        1.94
+      ]
+    ],
+    "ribs": [
+      {
+        "side": -1,
+        "index": 0,
+        "outline_xy": [
+          [
+            -3.072532610940648,
+            1.4392130497573836
+          ],
+          [
+            -2.8330921966347447,
+            1.940541417210368
+          ],
+          [
+            -2.846390628716545,
+            1.940541417210368
+          ],
+          [
+            -3.0838069936836567,
+            1.4434509030604785
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": -1,
+        "index": 1,
+        "outline_xy": [
+          [
+            -2.847427490208928,
+            1.3138218441525777
+          ],
+          [
+            -2.544507107550176,
+            1.8249999898892206
+          ],
+          [
+            -2.554872860340185,
+            1.8310463142957942
+          ],
+          [
+            -2.8572160989789688,
+            1.3208420990928476
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": -1,
+        "index": 2,
+        "outline_xy": [
+          [
+            -2.653574135366114,
+            1.131137067737709
+          ],
+          [
+            -2.2443996975347695,
+            1.6499118014167358
+          ],
+          [
+            -2.2548673034812223,
+            1.6560175365808465
+          ],
+          [
+            -2.6611759039347667,
+            1.1408762752915311
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": 1,
+        "index": 0,
+        "outline_xy": [
+          [
+            -3.072532610940648,
+            1.4392130497573836
+          ],
+          [
+            -2.8330921966347447,
+            1.940541417210368
+          ],
+          [
+            -2.846390628716545,
+            1.940541417210368
+          ],
+          [
+            -3.0838069936836567,
+            1.4434509030604785
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": 1,
+        "index": 1,
+        "outline_xy": [
+          [
+            -2.847427490208928,
+            1.3138218441525777
+          ],
+          [
+            -2.544507107550176,
+            1.8249999898892206
+          ],
+          [
+            -2.554872860340185,
+            1.8310463142957942
+          ],
+          [
+            -2.8572160989789688,
+            1.3208420990928476
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      },
+      {
+        "side": 1,
+        "index": 2,
+        "outline_xy": [
+          [
+            -2.653574135366114,
+            1.131137067737709
+          ],
+          [
+            -2.2443996975347695,
+            1.6499118014167358
+          ],
+          [
+            -2.2548673034812223,
+            1.6560175365808465
+          ],
+          [
+            -2.6611759039347667,
+            1.1408762752915311
+          ]
+        ],
+        "inner_abs_z": 0.7298400273323059,
+        "outer_abs_z": 0.815
+      }
+    ],
+    "audit": [
+      {
+        "primitive": 0,
+        "action": "fit nose front closure to reference-adapted beam bottom",
+        "face_range": [
+          0,
+          108
+        ],
+        "scale_y": 1.3103448275862064
+      },
+      {
+        "primitive": 12,
+        "removed": [
+          {
+            "kind": "service bulkhead",
+            "face_range": [
+              2168,
+              2444
+            ],
+            "triangles": 276
+          },
+          {
+            "kind": "inner web",
+            "face_range": [
+              3972,
+              4756
+            ],
+            "triangles": 784
+          },
+          {
+            "kind": "inner web",
+            "face_range": [
+              6288,
+              7072
+            ],
+            "triangles": 784
+          },
+          {
+            "kind": "upper cap",
+            "face_range": [
+              4756,
+              6288
+            ],
+            "triangles": 1532
+          },
+          {
+            "kind": "upper cap",
+            "face_range": [
+              7072,
+              8604
+            ],
+            "triangles": 1532
+          }
+        ],
+        "moved": [
+          {
+            "kind": "nose support",
+            "face_range": [
+              2144,
+              2156
+            ],
+            "action": "follow gradual lower edge with transformed normals"
+          },
+          {
+            "kind": "nose support",
+            "face_range": [
+              2156,
+              2168
+            ],
+            "action": "follow gradual lower edge with transformed normals"
+          },
+          {
+            "kind": "tray hinge",
+            "face_range": [
+              3812,
+              3892
+            ],
+            "dy": 0.09032953045138181
+          },
+          {
+            "kind": "tray hinge",
+            "face_range": [
+              3892,
+              3972
+            ],
+            "dy": 0.09032953045138181
+          }
+        ],
+        "retained_faces": 3696,
+        "bulkhead_bottom": 1.5091168465351235,
+        "bulkhead_hole_y": 1.7095584232675618,
+        "bulkhead_hole_radius": 0.078
+      },
+      {
+        "primitive": 16,
+        "removed_face_range": [
+          24,
+          36
+        ],
+        "action": "lift front of tray to meet new belly; retain rear floor height and both root deck wings"
+      },
+      {
+        "primitive": 17,
+        "action": "re-seat existing tray diamond relief on lifted surface",
+        "vertices": 1482
+      },
+      {
+        "primitive": 18,
+        "action": "fit nose tray to gradual lower edge with transformed normals"
+      }
+    ],
+    "dimensions_are_visual_estimates": true,
+    "pb240181_same_drawing_relationship_confirmed": false
+  },
+  "active_gooseneck_lower_profile": "gooseneck_cad_reference",
+  "source_model": {
+    "url": "https://hboyjd.com/assets/models/plan133-r14/v14-parts.glb",
+    "bytes": 9915920
+  },
+  "model_sha256": "530efc51da5e278f2a70e4d5485486a9e52667f20543e242b9548d817cf156bb",
+  "rear_flatdeck": {
+    "revision": "r8-flatdeck",
+    "target_y": 1.22,
+    "old_center_y": 1.12,
+    "old_track_y": 1.29,
+    "old_transverse_drop": 0.17,
+    "new_transverse_drop": 0,
+    "plate_thickness": 0.055,
+    "support_crossmember_top": 1.165,
+    "side_top_y": 1.208,
+    "rear_beam_top_y": 1.208,
+    "references": [
+      "PB240181 IMG_7459",
+      "PB240181 IMG_7461",
+      "related order WJ260002-07 H-H section"
+    ],
+    "reference_limits": "Photo-based display correction. Related-order drawing supports continuous section but is not PB240181 manufacturing dimension proof. No claim that all later vehicles use this layout. No new longitudinal tail angle inferred.",
+    "preserved": [
+      "r7 gooseneck",
+      "wheel and axle geometry",
+      "ramp bodies, hinges, pivot, feet",
+      "deck embossing and grip bars",
+      "original materials and image bytes",
+      "explode offsets"
+    ],
+    "audit": [
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "material": "painted_frame",
+        "moved_vertices": 984,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 24
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 24
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 24
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 24
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 24
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 24
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 24
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 24
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 24
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 24
+          },
+          {
+            "action": "rear longitudinal upper flange continuous with front support",
+            "source_faces": 66
+          },
+          {
+            "action": "rear longitudinal upper flange continuous with front support",
+            "source_faces": 66
+          },
+          {
+            "action": "extend rear longitudinal web; lower flange retained",
+            "source_faces": 66
+          },
+          {
+            "action": "extend rear longitudinal web; lower flange retained",
+            "source_faces": 66
+          }
+        ]
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "material": "painted_frame",
+        "moved_vertices": 866,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          {
+            "action": "side top return lowered, thickness retained",
+            "source_faces": 24
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "retriangulate flat-top side web, preserving sampled wheel-arch lower outline; close seam at x=5.40",
+            "source_faces": 1720
+          },
+          {
+            "action": "rebuild closed side-web sections and rear beam",
+            "removed_faces": 1720,
+            "added_faces": 864
+          }
+        ]
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 1,
+        "material": "reflector_white",
+        "moved_vertices": 780,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained"
+        ]
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 2,
+        "material": "metal_rims",
+        "moved_vertices": 560,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "chain lower attachment follows deck; ramp attachment fixed"
+        ]
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "material": "painted_frame",
+        "moved_vertices": 866,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          {
+            "action": "side top return lowered, thickness retained",
+            "source_faces": 24
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 42
+          },
+          {
+            "action": "retriangulate flat-top side web, preserving sampled wheel-arch lower outline; close seam at x=5.40",
+            "source_faces": 1722
+          },
+          {
+            "action": "rebuild closed side-web sections and rear beam",
+            "removed_faces": 1722,
+            "added_faces": 864
+          }
+        ]
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 1,
+        "material": "reflector_white",
+        "moved_vertices": 780,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained"
+        ]
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 2,
+        "material": "metal_rims",
+        "moved_vertices": 560,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "chain lower attachment follows deck; ramp attachment fixed"
+        ]
+      },
+      {
+        "part": "deck_plate",
+        "primitive": 0,
+        "material": "deck",
+        "moved_vertices": 4862,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "flatten actual deck, relief and split grip-bar fragments to common datum"
+        ]
+      },
+      {
+        "part": "deck_plate",
+        "primitive": 2,
+        "material": "deck_relief",
+        "moved_vertices": 18522,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "flatten actual deck, relief and split grip-bar fragments to common datum"
+        ]
+      },
+      {
+        "part": "tail_plate",
+        "primitive": 0,
+        "material": "painted_frame",
+        "moved_vertices": 768,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          {
+            "action": "retriangulate and close matching side-web tail fragment at x=5.40",
+            "source_faces": 104
+          },
+          {
+            "action": "retriangulate and close matching side-web tail fragment at x=5.40",
+            "source_faces": 106
+          },
+          {
+            "action": "replace trough-shaped rear beam with straight upper edge",
+            "source_faces": 28
+          },
+          {
+            "action": "extend rear crossmember web; lower flange retained",
+            "source_faces": 108
+          },
+          {
+            "action": "rear crossmember upper flange to deck underside",
+            "source_faces": 108
+          },
+          {
+            "action": "rear longitudinal upper flange continuous with front support",
+            "source_faces": 42
+          },
+          {
+            "action": "rear longitudinal upper flange continuous with front support",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear longitudinal web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "extend rear longitudinal web; lower flange retained",
+            "source_faces": 42
+          },
+          {
+            "action": "matching top return end cap",
+            "source_faces": 2
+          },
+          {
+            "action": "matching top return end cap",
+            "source_faces": 2
+          },
+          {
+            "action": "rebuild closed side-web sections and rear beam",
+            "removed_faces": 238,
+            "added_faces": 148
+          }
+        ]
+      },
+      {
+        "part": "tail_plate",
+        "primitive": 1,
+        "material": "deck",
+        "moved_vertices": 112,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "flatten actual deck, relief and split grip-bar fragments to common datum"
+        ]
+      },
+      {
+        "part": "tail_plate",
+        "primitive": 2,
+        "material": "reflector_white",
+        "moved_vertices": 168,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "side reflector follows new edge, rectangle retained",
+          "side reflector follows new edge, rectangle retained"
+        ]
+      },
+      {
+        "part": "tail_plate",
+        "primitive": 5,
+        "material": "deck_relief",
+        "moved_vertices": 972,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "flatten actual deck, relief and split grip-bar fragments to common datum"
+        ]
+      },
+      {
+        "part": "ramp_L",
+        "primitive": 1,
+        "material": "deck",
+        "moved_vertices": 84,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "flatten actual deck, relief and split grip-bar fragments to common datum"
+        ]
+      },
+      {
+        "part": "ramp_L",
+        "primitive": 3,
+        "material": "metal_rims",
+        "moved_vertices": 943,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "chain lower attachment follows deck; ramp attachment fixed"
+        ]
+      },
+      {
+        "part": "ramp_R",
+        "primitive": 1,
+        "material": "deck",
+        "moved_vertices": 84,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "flatten actual deck, relief and split grip-bar fragments to common datum"
+        ]
+      },
+      {
+        "part": "ramp_R",
+        "primitive": 3,
+        "material": "metal_rims",
+        "moved_vertices": 943,
+        "removed_collapsed_triangles": 0,
+        "actions": [
+          "chain lower attachment follows deck; ramp attachment fixed"
+        ]
+      }
+    ]
+  },
+  "gripbars_photo": {
+    "revision": "r9-gripbars",
+    "reference": {
+      "reference_order": "PB240181",
+      "count_per_side": 13,
+      "count_total": 26,
+      "photo_count_evidence": "IMG_7461 shows 12 distinct bars per side; IMG_7459 confirms a further terminal bar at each ramp root. The narrow 5/6 pair are separate bars, not plate seams.",
+      "quad_pixels": [
+        [
+          2608,
+          2576
+        ],
+        [
+          3113,
+          2572
+        ],
+        [
+          3696,
+          3099
+        ],
+        [
+          2175,
+          3106
+        ]
+      ],
+      "quad_target_display_xz": [
+        [
+          -2.1,
+          0.72
+        ],
+        [
+          -2.1,
+          -0.72
+        ],
+        [
+          5.62,
+          -0.72
+        ],
+        [
+          5.62,
+          0.72
+        ]
+      ],
+      "H_pixel_to_display_xz": [
+        [
+          -0.000030571836789157384,
+          -0.004046987780687763,
+          10.740809740873164
+        ],
+        [
+          0.00032066774170779117,
+          -0.00004354690895886854,
+          -0.8050519017445701
+        ],
+        [
+          -0.000004094054010257949,
+          -0.00042768699210144617,
+          1
+        ]
+      ],
+      "right_inner_end_pixels": [
+        [
+          3180,
+          2602
+        ],
+        [
+          3206,
+          2615
+        ],
+        [
+          3232,
+          2628
+        ],
+        [
+          3257,
+          2644
+        ],
+        [
+          3286,
+          2663
+        ],
+        [
+          3304,
+          2673
+        ],
+        [
+          3361,
+          2707
+        ],
+        [
+          3396,
+          2730
+        ],
+        [
+          3490,
+          2790
+        ],
+        [
+          3542,
+          2825
+        ],
+        [
+          3691,
+          2934
+        ],
+        [
+          3747,
+          2989
+        ]
+      ],
+      "projected_stations_raw": [
+        [
+          -0.9004331286675997,
+          -0.8053546810735737
+        ],
+        [
+          -0.4555975262287635,
+          -0.8297436526483467
+        ],
+        [
+          -0.0475072184777436,
+          -0.8521179924294099
+        ],
+        [
+          0.40931690721687947,
+          -0.8618425887779985
+        ],
+        [
+          0.8975890141632648,
+          -0.8708085867319526
+        ],
+        [
+          1.1343923461743393,
+          -0.8806854603117106
+        ],
+        [
+          1.8491069792200638,
+          -0.9027577170535716
+        ],
+        [
+          2.2661929601865483,
+          -0.9094368383205815
+        ],
+        [
+          3.165644423715036,
+          -0.9279527849496374
+        ],
+        [
+          3.592974822536534,
+          -0.932723242133302
+        ],
+        [
+          4.615362517887405,
+          -0.9289533008085821
+        ],
+        [
+          5.005806018255371,
+          -0.9068140323442203
+        ]
+      ],
+      "stations_x": [
+        -0.9,
+        -0.46,
+        -0.05,
+        0.41,
+        0.9,
+        1.13,
+        1.85,
+        2.27,
+        3.17,
+        3.59,
+        4.62,
+        5.01,
+        5.28
+      ],
+      "terminal_station_x": 5.28,
+      "terminal_station_basis": "side rear photo; last edge x=5.306 kept ahead of retained hinge-ear start x=5.34; hidden in rear photo",
+      "measurement_limit": "Photo perspective approximation on the retained display deck. Not surveyed coordinates or manufacturing pitch. End slope and lens distortion limit exactness.",
+      "sources": [
+        {
+          "path": "C:\\Users\\mac\\iCloudDrive\\澜心对我的记忆\\artifacts\\plan133-pb240181-reference-20261106\\photos\\IMG_7461.jpg",
+          "sha256": "4a7cfe5a73ee1704c432737152e1162846d48abd2cfe9ddd69bb9bd2f056b2d2"
+        },
+        {
+          "path": "C:\\Users\\mac\\iCloudDrive\\澜心对我的记忆\\artifacts\\plan133-pb240181-reference-20261106\\photos\\IMG_7459.jpg",
+          "sha256": "c8766ecdded427b1603483edb5b531fd4e3cb30f593cde2434ff68941388743f"
+        }
+      ]
+    },
+    "old_count_per_side": 6,
+    "new_count_per_side": 13,
+    "new_count_total": 26,
+    "stations_x": [
+      -0.9,
+      -0.46,
+      -0.05,
+      0.41,
+      0.9,
+      1.13,
+      1.85,
+      2.27,
+      3.17,
+      3.59,
+      4.62,
+      5.01,
+      5.28
+    ],
+    "pitch_x": [
+      0.44,
+      0.41,
+      0.46,
+      0.49,
+      0.23,
+      0.72,
+      0.42,
+      0.9,
+      0.42,
+      1.03,
+      0.39,
+      0.27
+    ],
+    "bars": [
+      {
+        "side": "L",
+        "number": 1,
+        "part": "deck_plate",
+        "x": -0.9,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 2,
+        "part": "deck_plate",
+        "x": -0.46,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 3,
+        "part": "deck_plate",
+        "x": -0.05,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 4,
+        "part": "deck_plate",
+        "x": 0.41,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 5,
+        "part": "deck_plate",
+        "x": 0.9,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 6,
+        "part": "deck_plate",
+        "x": 1.13,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 7,
+        "part": "deck_plate",
+        "x": 1.85,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 8,
+        "part": "deck_plate",
+        "x": 2.27,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 9,
+        "part": "deck_plate",
+        "x": 3.17,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 10,
+        "part": "deck_plate",
+        "x": 3.59,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 11,
+        "part": "deck_plate",
+        "x": 4.62,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 12,
+        "part": "deck_plate",
+        "x": 5.01,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "L",
+        "number": 13,
+        "part": "deck_plate",
+        "x": 5.28,
+        "z_inner": 0.84,
+        "z_outer": 1.61,
+        "width": 0.052,
+        "base_y": 1.2194,
+        "top_y": 1.244,
+        "triangles": 20,
+        "role": "terminal strip before ramp"
+      },
+      {
+        "side": "R",
+        "number": 1,
+        "part": "deck_plate",
+        "x": -0.9,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 2,
+        "part": "deck_plate",
+        "x": -0.46,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 3,
+        "part": "deck_plate",
+        "x": -0.05,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 4,
+        "part": "deck_plate",
+        "x": 0.41,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 5,
+        "part": "deck_plate",
+        "x": 0.9,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 6,
+        "part": "deck_plate",
+        "x": 1.13,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 7,
+        "part": "deck_plate",
+        "x": 1.85,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 8,
+        "part": "deck_plate",
+        "x": 2.27,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 9,
+        "part": "deck_plate",
+        "x": 3.17,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 10,
+        "part": "deck_plate",
+        "x": 3.59,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 11,
+        "part": "deck_plate",
+        "x": 4.62,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 12,
+        "part": "deck_plate",
+        "x": 5.01,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.04,
+        "base_y": 1.2194,
+        "top_y": 1.2429999999999999,
+        "triangles": 20,
+        "role": "traction bar"
+      },
+      {
+        "side": "R",
+        "number": 13,
+        "part": "deck_plate",
+        "x": 5.28,
+        "z_inner": -0.84,
+        "z_outer": -1.61,
+        "width": 0.052,
+        "base_y": 1.2194,
+        "top_y": 1.244,
+        "triangles": 20,
+        "role": "terminal strip before ramp"
+      }
+    ],
+    "old_faces_removed": 1296,
+    "relief_grains": 2399,
+    "relief_grains_reserved_for_bars": 208,
+    "material_definitions_unchanged": true,
+    "unchanged": [
+      "r8 flat deck base",
+      "r7 gooseneck",
+      "wheels, hubs and axles",
+      "side rails, tail beam",
+      "ramp bodies, springs, pivots and chains",
+      "explode offsets"
+    ],
+    "audit": [
+      {
+        "part": "deck_plate",
+        "source_primitive": 0,
+        "material": "deck",
+        "before_triangles": 3718,
+        "after_triangles": 3026,
+        "action": "remove old bars including ramp-owned fragments; add complete photo-referenced bars",
+        "old_faces_removed": 1212,
+        "new_bar_count": 26
+      },
+      {
+        "part": "deck_plate",
+        "source_primitive": 2,
+        "material": "deck_relief",
+        "before_triangles": 34374,
+        "after_triangles": 37328,
+        "action": "replace shallow diamonds at original scale and height; clear actual new bar footprints; fill old clearance bands"
+      },
+      {
+        "part": "tail_plate",
+        "source_primitive": 1,
+        "material": "deck",
+        "before_triangles": 86,
+        "after_triangles": 86,
+        "action": "remove old bars including ramp-owned fragments; add complete photo-referenced bars",
+        "old_faces_removed": 0,
+        "new_bar_count": 0
+      },
+      {
+        "part": "tail_plate",
+        "source_primitive": 5,
+        "material": "deck_relief",
+        "before_triangles": 810,
+        "after_triangles": 1056,
+        "action": "replace shallow diamonds at original scale and height; clear actual new bar footprints; fill old clearance bands"
+      },
+      {
+        "part": "ramp_L",
+        "source_primitive": 1,
+        "material": "deck",
+        "before_triangles": 42,
+        "after_triangles": 0,
+        "action": "remove old bars including ramp-owned fragments; add complete photo-referenced bars",
+        "old_faces_removed": 42,
+        "new_bar_count": 0
+      },
+      {
+        "part": "ramp_R",
+        "source_primitive": 1,
+        "material": "deck",
+        "before_triangles": 42,
+        "after_triangles": 0,
+        "action": "remove old bars including ramp-owned fragments; add complete photo-referenced bars",
+        "old_faces_removed": 42,
+        "new_bar_count": 0
+      }
+    ],
+    "measurement_units": "display model units; photo proportions, not engineering dimensions"
+  },
+  "web_lod": {
+    "revision": "r10-web",
+    "source_triangles": 900804,
+    "triangles": 273912,
+    "nodes_transforms_extras_bit_identical_to_r9": true,
+    "goose_highlight": {
+      "method": "only deck/relief material clones on gooseneck",
+      "roughness": 0.5,
+      "metallic": 0.15,
+      "other_gloss_retained": true
+    },
+    "geometry_policy": "frame, gooseneck, deck base, 26 grip bars untouched before quantization; cargo emboss baked; goose emboss retained at 7312 faces due multi-level/slope layout",
+    "tire_normal_texture": "tire-normal-web.png",
+    "cargo_normal_texture": "cargo-normal-web.png",
+    "audit": [
+      {
+        "part": "deck_plate",
+        "primitive": 0,
+        "method": "UV/material only; base faces and all 26 bars preserved",
+        "before": 3026,
+        "after": 3026
+      },
+      {
+        "part": "deck_plate",
+        "primitive": 2,
+        "method": "baked into existing deck surface normal map",
+        "before": 37328,
+        "after": 0
+      },
+      {
+        "part": "tail_plate",
+        "primitive": 1,
+        "method": "UV/material only; base faces and all 26 bars preserved",
+        "before": 86,
+        "after": 86
+      },
+      {
+        "part": "tail_plate",
+        "primitive": 5,
+        "method": "baked into existing deck surface normal map",
+        "before": 1056,
+        "after": 0
+      },
+      {
+        "part": "axle_1_L",
+        "primitive": 0,
+        "method": "shared normal-baked tire; 96 circumferential segments",
+        "before": 64512,
+        "after": 5760
+      },
+      {
+        "part": "axle_1_L",
+        "primitive": 1,
+        "method": "attribute-aware reduction",
+        "before": 29920,
+        "after": 7774,
+        "error_absolute_bound": 0.0008303201757371426
+      },
+      {
+        "part": "axle_1_L",
+        "primitive": 2,
+        "method": "attribute-aware reduction",
+        "before": 21248,
+        "after": 4053,
+        "error_absolute_bound": 0.0008862707181833684
+      },
+      {
+        "part": "axle_1_R",
+        "primitive": 0,
+        "method": "shared normal-baked tire; 96 circumferential segments",
+        "before": 64512,
+        "after": 5760
+      },
+      {
+        "part": "axle_1_R",
+        "primitive": 1,
+        "method": "attribute-aware reduction",
+        "before": 29920,
+        "after": 7774,
+        "error_absolute_bound": 0.0008309251279570162
+      },
+      {
+        "part": "axle_1_R",
+        "primitive": 2,
+        "method": "attribute-aware reduction",
+        "before": 21248,
+        "after": 4063,
+        "error_absolute_bound": 0.0008988358895294368
+      },
+      {
+        "part": "axle_2_L",
+        "primitive": 0,
+        "method": "shared normal-baked tire; 96 circumferential segments",
+        "before": 64512,
+        "after": 5760
+      },
+      {
+        "part": "axle_2_L",
+        "primitive": 1,
+        "method": "attribute-aware reduction",
+        "before": 29920,
+        "after": 7774,
+        "error_absolute_bound": 0.0008303201757371426
+      },
+      {
+        "part": "axle_2_L",
+        "primitive": 2,
+        "method": "attribute-aware reduction",
+        "before": 21248,
+        "after": 4065,
+        "error_absolute_bound": 0.0008871923200786114
+      },
+      {
+        "part": "axle_2_R",
+        "primitive": 0,
+        "method": "shared normal-baked tire; 96 circumferential segments",
+        "before": 64512,
+        "after": 5760
+      },
+      {
+        "part": "axle_2_R",
+        "primitive": 1,
+        "method": "attribute-aware reduction",
+        "before": 29920,
+        "after": 7774,
+        "error_absolute_bound": 0.0008309251279570162
+      },
+      {
+        "part": "axle_2_R",
+        "primitive": 2,
+        "method": "attribute-aware reduction",
+        "before": 21248,
+        "after": 4051,
+        "error_absolute_bound": 0.0008914555655792356
+      },
+      {
+        "part": "axle_3_L",
+        "primitive": 0,
+        "method": "shared normal-baked tire; 96 circumferential segments",
+        "before": 64512,
+        "after": 5760
+      },
+      {
+        "part": "axle_3_L",
+        "primitive": 1,
+        "method": "attribute-aware reduction",
+        "before": 29920,
+        "after": 7771,
+        "error_absolute_bound": 0.0008306814124807715
+      },
+      {
+        "part": "axle_3_L",
+        "primitive": 2,
+        "method": "attribute-aware reduction",
+        "before": 21248,
+        "after": 4059,
+        "error_absolute_bound": 0.0008874109480530024
+      },
+      {
+        "part": "axle_3_R",
+        "primitive": 0,
+        "method": "shared normal-baked tire; 96 circumferential segments",
+        "before": 64512,
+        "after": 5760
+      },
+      {
+        "part": "axle_3_R",
+        "primitive": 1,
+        "method": "attribute-aware reduction",
+        "before": 29920,
+        "after": 7771,
+        "error_absolute_bound": 0.0008443411206826568
+      },
+      {
+        "part": "axle_3_R",
+        "primitive": 2,
+        "method": "attribute-aware reduction",
+        "before": 21248,
+        "after": 4083,
+        "error_absolute_bound": 0.0008877945365384221
+      }
+    ]
+  },
+  "sideguard_revision": {
+    "revision": "r11-sideguard",
+    "source_triangles": 273912,
+    "triangles": 272288,
+    "removed": [
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "material": "painted_frame",
+        "triangles": 354,
+        "reason": "remove all unsupported GuardBracket fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "material": "painted_frame",
+        "triangles": 147,
+        "reason": "remove all unsupported GuardBracket fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 3,
+        "material": "lamp_red",
+        "triangles": 648,
+        "reason": "old guard red tags must not remain with the moving side rail"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "material": "painted_frame",
+        "triangles": 147,
+        "reason": "remove all unsupported GuardBracket fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 3,
+        "material": "lamp_red",
+        "triangles": 648,
+        "reason": "old guard red tags must not remain with the moving side rail"
+      },
+      {
+        "part": "side_guard_L",
+        "primitive": 0,
+        "material": "metal_rims",
+        "triangles": 216,
+        "reason": "replace two generic silver rails with photo-referenced red guard"
+      },
+      {
+        "part": "side_guard_R",
+        "primitive": 0,
+        "material": "metal_rims",
+        "triangles": 216,
+        "reason": "replace two generic silver rails with photo-referenced red guard"
+      }
+    ],
+    "mounts": [
+      {
+        "station_x": -1.43,
+        "width": 0.145,
+        "y_bottom": 0.671,
+        "y_top": 0.806,
+        "outer_z": 1.6,
+        "part": "side_guard_L"
+      },
+      {
+        "station_x": 0.05,
+        "width": 0.09,
+        "y_bottom": 0.671,
+        "y_top": 0.806,
+        "outer_z": 1.6,
+        "part": "side_guard_L"
+      },
+      {
+        "station_x": 1.27,
+        "width": 0.09,
+        "y_bottom": 0.671,
+        "y_top": 0.806,
+        "outer_z": 1.6,
+        "part": "side_guard_L"
+      },
+      {
+        "station_x": -1.43,
+        "width": 0.145,
+        "y_bottom": 0.671,
+        "y_top": 0.806,
+        "outer_z": 1.6,
+        "part": "side_guard_R"
+      },
+      {
+        "station_x": 0.05,
+        "width": 0.09,
+        "y_bottom": 0.671,
+        "y_top": 0.806,
+        "outer_z": 1.6,
+        "part": "side_guard_R"
+      },
+      {
+        "station_x": 1.27,
+        "width": 0.09,
+        "y_bottom": 0.671,
+        "y_top": 0.806,
+        "outer_z": 1.6,
+        "part": "side_guard_R"
+      }
+    ],
+    "evidence": "IMG_7458 + user front-guard/underbody photos, appearance only; no same-order dimension claim",
+    "nodes_centers_and_explode": "frozen r10",
+    "source_sha256": "46e6f56c8c4db411bfa0bb4ac406332adc8992e12f34483fe3df608ffac91d83"
+  },
+  "underframe_revision": {
+    "revision": "r12-underframe",
+    "source_sha256": "fa80f0864e0a9d54b46899637530b3d8b911428015f2f9ec3a802d6a7527722e",
+    "references": [
+      "IMG_7480",
+      "IMG_7477",
+      "IMG_7478",
+      "user-underframe.png"
+    ],
+    "scope": "Exposed forward deck underside plus three axle assemblies. Wheel bodies and positions unchanged; suspension leaf packs/clamps/linkage updated.",
+    "reference_limit": "Photo-derived display proportions and hole patterns, not same-order manufacturing dimensions.",
+    "crossmember_stations": [
+      -1.91,
+      -1.08,
+      -0.25,
+      0.58,
+      1.41
+    ],
+    "center_bottom_front": 0.66,
+    "center_bottom_rear": 0.725,
+    "outer_bottom": 0.94,
+    "horizontal_top": 1.165,
+    "removed": [
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -1.927,
+          0.978,
+          -1.477
+        ],
+        "hi": [
+          -1.893,
+          1.112,
+          1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -1.9825,
+          0.955,
+          -1.476
+        ],
+        "hi": [
+          -1.8375,
+          0.978,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -1.9825,
+          1.112,
+          -1.476
+        ],
+        "hi": [
+          -1.8375,
+          1.135,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -1.097,
+          0.978,
+          -1.477
+        ],
+        "hi": [
+          -1.063,
+          1.112,
+          1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -1.1525,
+          0.955,
+          -1.476
+        ],
+        "hi": [
+          -1.0075,
+          0.978,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -1.1525,
+          1.112,
+          -1.476
+        ],
+        "hi": [
+          -1.0075,
+          1.135,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -0.267,
+          0.978,
+          -1.477
+        ],
+        "hi": [
+          -0.233,
+          1.112,
+          1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -0.3225,
+          0.955,
+          -1.476
+        ],
+        "hi": [
+          -0.1775,
+          0.978,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          -0.3225,
+          1.112,
+          -1.476
+        ],
+        "hi": [
+          -0.1775,
+          1.135,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          0.563,
+          0.978,
+          -1.477
+        ],
+        "hi": [
+          0.597,
+          1.112,
+          1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          0.5075,
+          0.955,
+          -1.476
+        ],
+        "hi": [
+          0.6525,
+          0.978,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          0.5075,
+          1.112,
+          -1.476
+        ],
+        "hi": [
+          0.6525,
+          1.135,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 108,
+        "lo": [
+          -2.06,
+          0.79,
+          -0.865
+        ],
+        "hi": [
+          1.35,
+          0.824,
+          -0.575
+        ],
+        "reason": "deepen forward longitudinal web and lower flange to meet tapered ribs"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 108,
+        "lo": [
+          -2.06,
+          0.79,
+          0.575
+        ],
+        "hi": [
+          1.35,
+          0.824,
+          0.865
+        ],
+        "reason": "deepen forward longitudinal web and lower flange to meet tapered ribs"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 108,
+        "lo": [
+          -2.06,
+          0.824,
+          -0.7425
+        ],
+        "hi": [
+          1.35,
+          1.096,
+          -0.6975
+        ],
+        "reason": "deepen forward longitudinal web and lower flange to meet tapered ribs"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 108,
+        "lo": [
+          -2.06,
+          0.824,
+          0.6975
+        ],
+        "hi": [
+          1.35,
+          1.096,
+          0.7425
+        ],
+        "reason": "deepen forward longitudinal web and lower flange to meet tapered ribs"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          1.393,
+          0.808,
+          -1.477
+        ],
+        "hi": [
+          1.427,
+          1.142,
+          1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          1.3375,
+          0.785,
+          -1.476
+        ],
+        "hi": [
+          1.4825,
+          0.808,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "main_frame",
+        "primitive": 0,
+        "triangles": 24,
+        "lo": [
+          1.3375,
+          1.142,
+          -1.476
+        ],
+        "hi": [
+          1.4825,
+          1.165,
+          1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.9825,
+          0.955,
+          1.476
+        ],
+        "hi": [
+          -1.8375,
+          0.978,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.9825,
+          1.112,
+          1.476
+        ],
+        "hi": [
+          -1.8375,
+          1.135,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.927,
+          0.978,
+          1.477
+        ],
+        "hi": [
+          -1.893,
+          1.112,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.1525,
+          0.955,
+          1.476
+        ],
+        "hi": [
+          -1.0075,
+          0.978,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.1525,
+          1.112,
+          1.476
+        ],
+        "hi": [
+          -1.0075,
+          1.135,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.097,
+          0.978,
+          1.477
+        ],
+        "hi": [
+          -1.063,
+          1.112,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -0.3225,
+          0.955,
+          1.476
+        ],
+        "hi": [
+          -0.1775,
+          0.978,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -0.3225,
+          1.112,
+          1.476
+        ],
+        "hi": [
+          -0.1775,
+          1.135,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -0.267,
+          0.978,
+          1.477
+        ],
+        "hi": [
+          -0.233,
+          1.112,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          0.5075,
+          0.955,
+          1.476
+        ],
+        "hi": [
+          0.6525,
+          0.978,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          0.5075,
+          1.112,
+          1.476
+        ],
+        "hi": [
+          0.6525,
+          1.135,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          0.563,
+          0.978,
+          1.477
+        ],
+        "hi": [
+          0.597,
+          1.112,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          1.3375,
+          0.785,
+          1.476
+        ],
+        "hi": [
+          1.4825,
+          0.808,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          1.3375,
+          1.142,
+          1.476
+        ],
+        "hi": [
+          1.4825,
+          1.165,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_L",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          1.393,
+          0.808,
+          1.477
+        ],
+        "hi": [
+          1.427,
+          1.142,
+          1.48
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.927,
+          0.978,
+          -1.48
+        ],
+        "hi": [
+          -1.893,
+          1.112,
+          -1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.9825,
+          0.955,
+          -1.48
+        ],
+        "hi": [
+          -1.8375,
+          0.978,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.9825,
+          1.112,
+          -1.48
+        ],
+        "hi": [
+          -1.8375,
+          1.135,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.097,
+          0.978,
+          -1.48
+        ],
+        "hi": [
+          -1.063,
+          1.112,
+          -1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.1525,
+          0.955,
+          -1.48
+        ],
+        "hi": [
+          -1.0075,
+          0.978,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -1.1525,
+          1.112,
+          -1.48
+        ],
+        "hi": [
+          -1.0075,
+          1.135,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -0.267,
+          0.978,
+          -1.48
+        ],
+        "hi": [
+          -0.233,
+          1.112,
+          -1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -0.3225,
+          0.955,
+          -1.48
+        ],
+        "hi": [
+          -0.1775,
+          0.978,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          -0.3225,
+          1.112,
+          -1.48
+        ],
+        "hi": [
+          -0.1775,
+          1.135,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          0.563,
+          0.978,
+          -1.48
+        ],
+        "hi": [
+          0.597,
+          1.112,
+          -1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          0.5075,
+          0.955,
+          -1.48
+        ],
+        "hi": [
+          0.6525,
+          0.978,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          0.5075,
+          1.112,
+          -1.48
+        ],
+        "hi": [
+          0.6525,
+          1.135,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          1.393,
+          0.808,
+          -1.48
+        ],
+        "hi": [
+          1.427,
+          1.142,
+          -1.477
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          1.3375,
+          0.785,
+          -1.48
+        ],
+        "hi": [
+          1.4825,
+          0.808,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      },
+      {
+        "part": "side_rail_R",
+        "primitive": 0,
+        "triangles": 42,
+        "lo": [
+          1.3375,
+          1.142,
+          -1.48
+        ],
+        "hi": [
+          1.4825,
+          1.165,
+          -1.476
+        ],
+        "reason": "replace complete flat transverse member, including old side-rail split end fragments"
+      }
+    ],
+    "removed_triangles": 2052,
+    "added_triangles": 3292,
+    "source_triangles": 272288,
+    "triangles": 273288,
+    "parts_unchanged": 14,
+    "all_nodes_and_explode_frozen": true,
+    "whole_crossmembers_owned_by": "main_frame",
+    "suspension": {
+      "removed": [
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.03,
+            0.421,
+            -0.778
+          ],
+          "hi": [
+            3.03,
+            0.48,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.03,
+            0.421,
+            0.662
+          ],
+          "hi": [
+            3.03,
+            0.48,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.085,
+            0.41,
+            -0.778
+          ],
+          "hi": [
+            2.975,
+            0.458605,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.085,
+            0.41,
+            0.662
+          ],
+          "hi": [
+            2.975,
+            0.458605,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.145,
+            0.399,
+            -0.778
+          ],
+          "hi": [
+            2.915,
+            0.437645,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.145,
+            0.399,
+            0.662
+          ],
+          "hi": [
+            2.915,
+            0.437645,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.205,
+            0.388,
+            -0.778
+          ],
+          "hi": [
+            2.855,
+            0.418125,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.205,
+            0.388,
+            0.662
+          ],
+          "hi": [
+            2.855,
+            0.418125,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.265,
+            0.377,
+            -0.778
+          ],
+          "hi": [
+            2.795,
+            0.400045,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.265,
+            0.377,
+            0.662
+          ],
+          "hi": [
+            2.795,
+            0.400045,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.335,
+            0.366,
+            -0.778
+          ],
+          "hi": [
+            2.725,
+            0.382605,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            2.335,
+            0.366,
+            0.662
+          ],
+          "hi": [
+            2.725,
+            0.382605,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 108,
+          "lo": [
+            2.3975,
+            0.337,
+            -0.825
+          ],
+          "hi": [
+            2.6625,
+            0.367,
+            -0.615
+          ],
+          "reason": "lower clamp plate follows thicker pack"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 108,
+          "lo": [
+            2.3975,
+            0.337,
+            0.615
+          ],
+          "hi": [
+            2.6625,
+            0.367,
+            0.825
+          ],
+          "reason": "lower clamp plate follows thicker pack"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.402278,
+            0.318,
+            -0.816711
+          ],
+          "hi": [
+            2.431722,
+            0.34,
+            -0.783289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.402278,
+            0.318,
+            -0.656711
+          ],
+          "hi": [
+            2.431722,
+            0.34,
+            -0.623289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.402278,
+            0.318,
+            0.623289
+          ],
+          "hi": [
+            2.431722,
+            0.34,
+            0.656711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.402278,
+            0.318,
+            0.783289
+          ],
+          "hi": [
+            2.431722,
+            0.34,
+            0.816711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            2.4085,
+            0.316,
+            -0.8085
+          ],
+          "hi": [
+            2.6515,
+            0.6635,
+            -0.7915
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            2.4085,
+            0.316,
+            -0.6485
+          ],
+          "hi": [
+            2.6515,
+            0.6635,
+            -0.6315
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            2.4085,
+            0.316,
+            0.6315
+          ],
+          "hi": [
+            2.6515,
+            0.6635,
+            0.6485
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            2.4085,
+            0.316,
+            0.7915
+          ],
+          "hi": [
+            2.6515,
+            0.6635,
+            0.8085
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.628278,
+            0.318,
+            -0.816711
+          ],
+          "hi": [
+            2.657722,
+            0.34,
+            -0.783289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.628278,
+            0.318,
+            -0.656711
+          ],
+          "hi": [
+            2.657722,
+            0.34,
+            -0.623289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.628278,
+            0.318,
+            0.623289
+          ],
+          "hi": [
+            2.657722,
+            0.34,
+            0.656711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_1",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            2.628278,
+            0.318,
+            0.783289
+          ],
+          "hi": [
+            2.657722,
+            0.34,
+            0.816711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.15,
+            0.421,
+            -0.778
+          ],
+          "hi": [
+            4.15,
+            0.48,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.15,
+            0.421,
+            0.662
+          ],
+          "hi": [
+            4.15,
+            0.48,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.205,
+            0.41,
+            -0.778
+          ],
+          "hi": [
+            4.095,
+            0.458605,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.205,
+            0.41,
+            0.662
+          ],
+          "hi": [
+            4.095,
+            0.458605,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.265,
+            0.399,
+            -0.778
+          ],
+          "hi": [
+            4.035,
+            0.437645,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.265,
+            0.399,
+            0.662
+          ],
+          "hi": [
+            4.035,
+            0.437645,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.325,
+            0.388,
+            -0.778
+          ],
+          "hi": [
+            3.975,
+            0.418125,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.325,
+            0.388,
+            0.662
+          ],
+          "hi": [
+            3.975,
+            0.418125,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.385,
+            0.377,
+            -0.778
+          ],
+          "hi": [
+            3.915,
+            0.400045,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.385,
+            0.377,
+            0.662
+          ],
+          "hi": [
+            3.915,
+            0.400045,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.455,
+            0.366,
+            -0.778
+          ],
+          "hi": [
+            3.845,
+            0.382605,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            3.455,
+            0.366,
+            0.662
+          ],
+          "hi": [
+            3.845,
+            0.382605,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 108,
+          "lo": [
+            3.5175,
+            0.337,
+            -0.825
+          ],
+          "hi": [
+            3.7825,
+            0.367,
+            -0.615
+          ],
+          "reason": "lower clamp plate follows thicker pack"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 108,
+          "lo": [
+            3.5175,
+            0.337,
+            0.615
+          ],
+          "hi": [
+            3.7825,
+            0.367,
+            0.825
+          ],
+          "reason": "lower clamp plate follows thicker pack"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.522278,
+            0.318,
+            -0.816711
+          ],
+          "hi": [
+            3.551723,
+            0.34,
+            -0.783289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.522278,
+            0.318,
+            -0.656711
+          ],
+          "hi": [
+            3.551723,
+            0.34,
+            -0.623289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.522278,
+            0.318,
+            0.623289
+          ],
+          "hi": [
+            3.551723,
+            0.34,
+            0.656711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.522278,
+            0.318,
+            0.783289
+          ],
+          "hi": [
+            3.551723,
+            0.34,
+            0.816711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            3.5285,
+            0.316,
+            -0.8085
+          ],
+          "hi": [
+            3.7715,
+            0.6635,
+            -0.7915
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            3.5285,
+            0.316,
+            -0.6485
+          ],
+          "hi": [
+            3.7715,
+            0.6635,
+            -0.6315
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            3.5285,
+            0.316,
+            0.6315
+          ],
+          "hi": [
+            3.7715,
+            0.6635,
+            0.6485
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            3.5285,
+            0.316,
+            0.7915
+          ],
+          "hi": [
+            3.7715,
+            0.6635,
+            0.8085
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.748278,
+            0.318,
+            -0.816711
+          ],
+          "hi": [
+            3.777722,
+            0.34,
+            -0.783289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.748278,
+            0.318,
+            -0.656711
+          ],
+          "hi": [
+            3.777722,
+            0.34,
+            -0.623289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.748278,
+            0.318,
+            0.623289
+          ],
+          "hi": [
+            3.777722,
+            0.34,
+            0.656711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_2",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            3.748278,
+            0.318,
+            0.783289
+          ],
+          "hi": [
+            3.777722,
+            0.34,
+            0.816711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.27,
+            0.421,
+            -0.778
+          ],
+          "hi": [
+            5.27,
+            0.48,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.27,
+            0.421,
+            0.662
+          ],
+          "hi": [
+            5.27,
+            0.48,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.325,
+            0.41,
+            -0.778
+          ],
+          "hi": [
+            5.215,
+            0.458605,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.325,
+            0.41,
+            0.662
+          ],
+          "hi": [
+            5.215,
+            0.458605,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.385,
+            0.399,
+            -0.778
+          ],
+          "hi": [
+            5.155,
+            0.437645,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.385,
+            0.399,
+            0.662
+          ],
+          "hi": [
+            5.155,
+            0.437645,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.445,
+            0.388,
+            -0.778
+          ],
+          "hi": [
+            5.095,
+            0.418125,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.445,
+            0.388,
+            0.662
+          ],
+          "hi": [
+            5.095,
+            0.418125,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.505,
+            0.377,
+            -0.778
+          ],
+          "hi": [
+            5.035,
+            0.400045,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.505,
+            0.377,
+            0.662
+          ],
+          "hi": [
+            5.035,
+            0.400045,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.575,
+            0.366,
+            -0.778
+          ],
+          "hi": [
+            4.965,
+            0.382605,
+            -0.662
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 148,
+          "lo": [
+            4.575,
+            0.366,
+            0.662
+          ],
+          "hi": [
+            4.965,
+            0.382605,
+            0.778
+          ],
+          "reason": "replace six thin laminations with eight stepped leaves"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 108,
+          "lo": [
+            4.6375,
+            0.337,
+            -0.825
+          ],
+          "hi": [
+            4.9025,
+            0.367,
+            -0.615
+          ],
+          "reason": "lower clamp plate follows thicker pack"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 0,
+          "material": "dark_mechanism",
+          "triangles": 108,
+          "lo": [
+            4.6375,
+            0.337,
+            0.615
+          ],
+          "hi": [
+            4.9025,
+            0.367,
+            0.825
+          ],
+          "reason": "lower clamp plate follows thicker pack"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.642278,
+            0.318,
+            -0.816711
+          ],
+          "hi": [
+            4.671722,
+            0.34,
+            -0.783289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.642278,
+            0.318,
+            -0.656711
+          ],
+          "hi": [
+            4.671722,
+            0.34,
+            -0.623289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.642278,
+            0.318,
+            0.623289
+          ],
+          "hi": [
+            4.671722,
+            0.34,
+            0.656711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.642278,
+            0.318,
+            0.783289
+          ],
+          "hi": [
+            4.671722,
+            0.34,
+            0.816711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            4.6485,
+            0.316,
+            -0.8085
+          ],
+          "hi": [
+            4.8915,
+            0.6635,
+            -0.7915
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            4.6485,
+            0.316,
+            -0.6485
+          ],
+          "hi": [
+            4.8915,
+            0.6635,
+            -0.6315
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            4.6485,
+            0.316,
+            0.6315
+          ],
+          "hi": [
+            4.8915,
+            0.6635,
+            0.6485
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 252,
+          "lo": [
+            4.6485,
+            0.316,
+            0.7915
+          ],
+          "hi": [
+            4.8915,
+            0.6635,
+            0.8085
+          ],
+          "reason": "U bolt length follows thicker pack"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.868278,
+            0.318,
+            -0.816711
+          ],
+          "hi": [
+            4.897722,
+            0.34,
+            -0.783289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.868278,
+            0.318,
+            -0.656711
+          ],
+          "hi": [
+            4.897722,
+            0.34,
+            -0.623289
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.868278,
+            0.318,
+            0.623289
+          ],
+          "hi": [
+            4.897722,
+            0.34,
+            0.656711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        },
+        {
+          "part": "axle_beam_3",
+          "primitive": 1,
+          "material": "metal_rims",
+          "triangles": 284,
+          "lo": [
+            4.868278,
+            0.318,
+            0.783289
+          ],
+          "hi": [
+            4.897722,
+            0.34,
+            0.816711
+          ],
+          "reason": "replace over-tessellated small hex nuts and add washers"
+        }
+      ],
+      "removed_triangles": 15816,
+      "added_triangles": 15576,
+      "axle_centers": [
+        2.53,
+        3.65,
+        4.77
+      ],
+      "leaf_packs": 6,
+      "leaves_per_pack": 8,
+      "leaf_count_is_visual_simplification": true,
+      "u_bolts": 12,
+      "clamp_nuts": 24,
+      "axle_side_linkages": 6,
+      "return_springs": 6,
+      "existing_axle_bodies_red_hangers_and_equalizers_retained": true
+    },
+    "restored_shared_components": {
+      "count": 36,
+      "triangles": 8048,
+      "audit": "output/restored-shared-components.json",
+      "method": "Reassign complete original connected meshes, no new faces; frozen node centers and offsets."
+    }
+  },
+  "color_revision": {
+    "fixed_finish_materials": [
+      "axle_black_r13",
+      "spring_leaf_black_r13",
+      "clamp_dark_steel_r13",
+      "fastener_zinc_r13",
+      "brake_link_brown_r13",
+      "return_spring_steel_r13"
+    ],
+    "paint_following_material": "painted_frame",
+    "geometry_unchanged": true
+  },
+  "drum_revision": {
+    "revision": "r14-drums",
+    "source_sha256": "ba1813d53a567d522f1895df4dc57cabcc81578ca2ac3a9d3241938407cadf26",
+    "source_triangles": 273288,
+    "triangles": 283272,
+    "added_triangles": 9984,
+    "drums": 6,
+    "ribs_per_drum": 8,
+    "bolts_per_drum": 8,
+    "lips_per_drum": 2,
+    "geometry_policy": "All r13 primitives retained exactly; append two material batches per axle beam. No other part changed.",
+    "reference": "PB240181 IMG_7478/7479 underbody photographs; drum appearance partly obscured by wheels.",
+    "evidence_limit": "Rib and bolt count/proportions are modest display approximations requested by the user, not verified manufacturer geometry or dimensions. No CAD/machining claim."
+  }
+}

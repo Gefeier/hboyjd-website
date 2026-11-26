@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#dfe3e8" />
+    <link rel="icon" href="/favicon-512x512.png" />
+    <meta name="description" content="欧阳聚德 JDV9382TDP 低平板半挂车三维悬浮拼装展示与 RAL 配色体验。" />
+    <link rel="canonical" href="https://hboyjd.com/showroom/jdv9382tdp/" />
+    <title>JDV9382TDP · 欧阳聚德</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="backdrop" aria-hidden="true"></div>
+      <div class="config-backdrop" aria-hidden="true"></div>
+      <div class="drawing-frame" aria-hidden="true">
+        <i class="corner corner--tl"></i><i class="corner corner--tr"></i>
+        <i class="corner corner--bl"></i><i class="corner corner--br"></i>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="欧阳聚德官网首页">
+          <span class="brand__mark" aria-hidden="true"><i class="brand__logo-base"></i><i class="brand__logo-fill"></i></span>
+          <span class="brand__name">欧阳聚德</span>
+        </a>
+        <a class="inquiry" href="/configurator.html?model=JDV9382TDP">询价</a>
+      </header>
+
+      <div id="stage" class="stage" data-testid="viewer-surface" data-model-state="loading"></div>
+
+      <div id="annotations" class="annotations">
+        <svg id="annotation-lines" class="annotation-lines" aria-hidden="true">
+          <defs><marker id="dimension-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#3A3F45" /></marker></defs>
+          <path id="dimension-guide" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)" />
+          <path id="alignment-guide" />
+          <path id="annotation-leader" pathLength="1" />
+          <line id="annotation-cross-h" />
+          <line id="annotation-cross-v" />
+        </svg>
+        <aside id="annotation-card" class="annotation-card" aria-live="polite" aria-hidden="true">
+          <div id="annotation-label" class="annotation-card__label"></div>
+          <p id="annotation-headline" class="annotation-card__headline"></p>
+          <p id="annotation-detail" class="annotation-card__detail"></p>
+          <p id="annotation-action" class="annotation-card__action"></p>
+        </aside>
+      </div>
+
+      <div id="loading" class="loading" role="status" aria-live="polite">
+        <div class="loading__sketch" aria-hidden="true">
+          <span class="loading__jd"></span>
+          <svg viewBox="0 0 320 90"><path pathLength="1" d="M12 61 L73 52 L94 27 L131 24 L151 51 L253 57 L286 62 L303 69 M73 52 L73 68 L151 71 L151 51 M94 27 L98 47 M253 57 L253 70 M286 62 L286 73 M166 67 A10 10 0 1 0 166 87 A10 10 0 1 0 166 67 M218 69 A10 10 0 1 0 218 89 A10 10 0 1 0 218 69 M270 71 A10 10 0 1 0 270 91 A10 10 0 1 0 270 71" /></svg>
+        </div>
+        <div class="loading__label"><span>正在调入整车模型</span><b id="loading-value">00</b></div>
+        <div class="loading__track"><i id="loading-bar"></i></div>
+      </div>
+
+      <div class="bottom-progress" aria-label="拼装进度"><i></i><span><b id="screen-current">01</b> / 08</span></div>
+
+      <div id="scroll-hint" class="scroll-hint">
+        <span class="scroll-hint__icon" aria-hidden="true"></span>
+        <span class="scroll-hint__mouse">向下滚动，继续拼装</span>
+        <span class="scroll-hint__touch">手指上推，继续拼装</span>
+      </div>
+
+      <aside id="config-panel" class="config-panel" aria-label="车身分区配色" aria-hidden="true" inert></aside>
+
+      <main id="story" class="story"></main>
+    </div>
+    <script src="/assets/js/hit.js?v=20260928a" async></script>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

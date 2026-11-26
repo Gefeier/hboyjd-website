@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('model') !== 'JDV9382TDP' || params.get('legacy') === '1') return;
+  const next = new URL('/showroom/jdv9382tdp/', location.origin);
+  for (const key of ['lang', 'paint', 'customColor', 'bodyColor', 'bodyColorHex', 'sideGuardColor', 'sideGuardColorHex']) {
+    const value = params.get(key);
+    if (value) next.searchParams.set(key, value);
+  }
+  location.replace(next.pathname + next.search + location.hash);
+})();
+</script>
   <title>半挂车 · 360° 互动看车 | 湖北欧阳聚德汽车</title>
   <meta name="description" content="欧阳聚德半挂车3D互动展示：挖机板与栏板车型，自由旋转、局部放大，体验聚德大红、聚德黄、东岳蓝等经典配色，并进入车型配置。实际规格与涂装以实车及订单为准。">
   <link rel="canonical" href="https://hboyjd.com/vehicle-experience.html">

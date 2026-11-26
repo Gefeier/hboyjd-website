@@ -1,20 +1,54 @@
 # Interactive vehicle exteriors
 
-Two display routes share the bilingual experience page. Three.js is pinned to
-r182 / 0.182.0, MIT, and served locally under `assets/vendor/three-r182/`.
+The JDV9382TDP scroll-driven assembly showcase is served at a dedicated route;
+the legacy V14 viewer and the procedural drop-side page remain separate. Three.js
+is pinned to r182 / 0.182.0, MIT, and served locally under `assets/vendor/three-r182/`.
 
 | Route | Display | Specification page |
 | --- | --- | --- |
 | `/vehicle-experience.html` | Existing procedural drop-side illustration | `/vehicles/EHJ9400LB.html` |
-| `/vehicle-experience.html?model=JDV9382TDP` | Lowbed exterior GLB, V14 | `/vehicles/JDV9382TDP.html` |
+| `/showroom/jdv9382tdp/` | JDV9382TDP scroll-driven assembly, R14 | `/vehicles/JDV9382TDP.html` |
+| `/vehicle-experience.html?model=JDV9382TDP` | Redirects to the R14 showcase, preserving paint and language | `/vehicles/JDV9382TDP.html` |
+| `/vehicle-experience.html?model=JDV9382TDP&legacy=1` | Retained V14 viewer for rollback | `/vehicles/JDV9382TDP.html` |
 
-Add `lang=en` for English, and optionally `paint=<id>` for a selected finish. For
-example: `/vehicle-experience.html?model=JDV9382TDP&paint=jude-red&lang=en`.
-For a free screen color, use `paint=custom&customColor=RRGGBB`, for example
-`/vehicle-experience.html?model=JDV9382TDP&paint=custom&customColor=286B82&lang=en`.
-The page is maintained separately from `scripts/build_english.py`.
+The R14 route accepts `lang=en`, `paint=<id>`, and body/side-guard RAL parameters.
+For example: `/showroom/jdv9382tdp/?paint=jude-red&lang=en`. A free screen color
+uses `paint=custom&customColor=RRGGBB`. The English pages are maintained
+separately from `scripts/build_english.py`.
 
-## Display assets and scope
+## Plan #133 public release (2026-11-26)
+
+The new R14 showcase is the public default for JDV9382TDP. The home teaser is a
+lazy static poster and does not load the model or feature edges. The vehicle
+library, JDV9382TDP Chinese/English detail pages, appearance gallery, and the
+existing main-viewer URL point to the dedicated showcase. The configurator keeps
+its form, inquiry submission and classic paint controls; its inline V14 viewer
+is replaced with a poster and a link to the assembly route. Other vehicles and
+the EHJ9400LB route are unchanged.
+
+Release assets live under `assets/models/plan133-r14/`; the route output and
+source are `showroom/jdv9382tdp/` and `showroom-src/`. The compressed GLB is
+2,969,336 bytes (4,988,712 bytes uncompressed), with 283,272 triangles and 20
+named parts. Studio HDR is served locally from `assets/studio/`; display edges
+load after the first render and full detail edges load as the visitor reaches
+later screens. The public poster is `assets/images/3d/jdv9382tdp-assembly-studio.png`.
+
+Independent local Edge preview, 2026-11-26: desktop 1440×900 and mobile-simulated
+390×844 both rendered all 20 parts. First-render transfer was 4,930,930 bytes;
+the model reached the interactive state in 1.70 s desktop / 2.55 s mobile on the
+local preview server. Console/page errors and HTTP 4xx were zero. Home poster
+loaded without requesting a GLB or edge file; English RAL 9016 selection and
+the legacy redirect were checked. These timings are local preview measurements,
+not production-network or real-WeChat-device results. Screenshots and the raw
+verification record are in `G:\网站建设相关\3D悬浮拼装-20261105\官网预览-20261126\`.
+
+The legacy V14 page and `assets/models/jdv9382tdp-exterior-v14.glb` remain in the
+release. For an immediate fallback, open
+`/vehicle-experience.html?model=JDV9382TDP&legacy=1`. To restore the previous
+site links, revert the Plan #133 release commit and push `master`; the webhook
+deploys the static rollback automatically.
+
+## Retained V14 display assets and scope
 
 The original EHJ9400LB route builds a simplified straight drop-side exterior in
 `vehicle-experience.js`: six sideboard sections, a tall front board and three
@@ -56,7 +90,7 @@ approved public V13 asset and authors replacement display geometry; it does not
 import original CAD geometry. Camera restrictions are a presentation boundary,
 not data redaction or a claim of confidentiality.
 
-## Loading and interaction
+### Legacy V14 loading and interaction
 
 The first page view displays its static launch image. Three.js, OrbitControls,
 GLTFLoader and the lowbed GLB load only when the visitor activates 3D or selects

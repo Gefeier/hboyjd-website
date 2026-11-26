@@ -1,0 +1,81 @@
+{
+  "environment": "studio-softboxes.hdr",
+  "environment_strength": 0.35,
+  "world_axes": "glTF Y up; nose -X; left +Z",
+  "background_srgb": "#F3F4F5",
+  "view_transform": "Blender AgX / Medium High Contrast",
+  "blender_exposure_ev": 0,
+  "three_tone_mapping": "ACESFilmicToneMapping",
+  "three_exposure": 1.0,
+  "lights": [
+    {
+      "name": "KeySoftbox",
+      "position": [
+        -1,
+        5.8,
+        6
+      ],
+      "target": [
+        0,
+        1.1,
+        0
+      ],
+      "size": [
+        11,
+        3
+      ],
+      "power_w": 1600,
+      "three_intensity": 12
+    },
+    {
+      "name": "RimSoftbox",
+      "position": [
+        4,
+        6,
+        -4
+      ],
+      "target": [
+        0,
+        1.5,
+        0
+      ],
+      "size": [
+        9,
+        1.5
+      ],
+      "power_w": 1150,
+      "three_intensity": 18
+    },
+    {
+      "name": "FrontFill",
+      "position": [
+        -8,
+        3,
+        -1
+      ],
+      "target": [
+        -3,
+        1.2,
+        0
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "power_w": 400,
+      "three_intensity": 5
+    }
+  ],
+  "paint": {
+    "color": "#8B1D23",
+    "metalness": 0.15,
+    "roughness": 0.28,
+    "clearcoat": 0.8,
+    "clearcoatRoughness": 0.16
+  },
+  "goose_override": {
+    "roughness": 0.5,
+    "clearcoat": 0
+  },
+  "note": "Three intensity is starting luminance, not Blender watts. Same HDR; match target images, not numerical energy equivalence."
+}
