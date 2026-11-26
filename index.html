@@ -435,12 +435,12 @@
         </div>
     </section>
 
-    <!-- Lazy poster only: the home page does not load a 3D engine or model. -->
+    <!-- 拼装展示 -->
     <section class="home-3d" id="interactive-showroom" aria-labelledby="home3dTitle">
         <div class="container">
             <div class="home-3d-card">
                 <a class="home-3d-visual" href="/showroom/jdv9382tdp/" aria-label="打开 JDV9382TDP 低平板 3D 看车" data-en-aria-label="Explore the JDV9382TDP low-bed trailer in 3D">
-                    <img src="/assets/images/3d/jdv9382tdp-assembly-studio.png" alt="JDV9382TDP 低平板半挂车三维拼装展示" data-en-alt="JDV9382TDP low-bed trailer 3D assembly display" width="960" height="420" loading="lazy" decoding="async">
+                    <img src="/assets/images/3d/jdv9382tdp-assembly-studio.png" alt="JDV9382TDP 低平板半挂车三维拼装展示" data-en-alt="JDV9382TDP low-bed trailer 3D assembly display" width="960" height="420" onload="import('/assets/js/home-3d.js').catch(()=>{})" loading="lazy" decoding="async">
                     <span class="home-3d-badge" data-en="3D exterior illustration">3D 拼装展示</span>
                     <span class="home-3d-open"><span aria-hidden="true">↻</span><span data-en="Watch assembly">观看拼装</span></span>
                 </a>
