@@ -69,7 +69,11 @@ export async function createVehicleViewer({ surface, modelUrl, spec, shotsFile, 
   surface.replaceChildren(canvas)
 
   onProgress(0.02)
-  const data = await fetchModel(modelUrl, onProgress)
+  const edgeManifestUrl = new URL('./edges/manifest.json', new URL(modelUrl, window.location.href)).href
+  const [data, displayEdges] = await Promise.all([
+    fetchModel(modelUrl, onProgress),
+    loadDisplayEdges(spec, edgeManifestUrl),
+  ])
   onProgress(0.94)
   const loader = new GLTFLoader()
   loader.setMeshoptDecoder(MeshoptDecoder)
@@ -135,22 +139,10 @@ export async function createVehicleViewer({ surface, modelUrl, spec, shotsFile, 
   assembly.setScreenPosition(0)
   root.updateMatrixWorld(true)
   const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
-  const edgeManifestUrl = new URL('./edges/manifest.json', new URL(modelUrl, window.location.href)).href
-  const emptyEdges = new Map(Object.keys(spec.explode.parts).map(name => [name, { display: new ArrayBuffer(0), full: new ArrayBuffer(0) }]))
-  const reveal = new PartRevealManager(root, spec, paint, groundPlane, emptyEdges)
+  const reveal = new PartRevealManager(root, spec, paint, groundPlane, displayEdges)
   reveal.setIntroProgress(0)
   reveal.setScreenPosition(0)
-  let displayEdgesPromise: Promise<Map<string, { display: ArrayBuffer; full: ArrayBuffer }>> | null = null
   const fullEdgesRequested = new Set<string>()
-  function loadDisplayEdgesAfterPaint() {
-    if (!displayEdgesPromise) {
-      displayEdgesPromise = new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
-        .then(() => loadDisplayEdges(spec, edgeManifestUrl, false))
-        .then(edges => { reveal.setEdges(edges); surface.dataset.edgeState = 'display-ready'; return edges })
-        .catch(error => { surface.dataset.edgeState = 'display-error'; console.warn('Progressive display edges unavailable', error); return new Map() })
-    }
-    return displayEdgesPromise
-  }
   function requestFullEdges(position: number) {
     const screen = Math.floor(position)
     if (screen < 2) return
@@ -163,8 +155,7 @@ export async function createVehicleViewer({ surface, modelUrl, spec, shotsFile, 
     names = names.filter(name => name in spec.explode.parts && !fullEdgesRequested.has(name))
     if (!names.length) return
     names.forEach(name => fullEdgesRequested.add(name))
-    void loadDisplayEdgesAfterPaint()
-      .then(display => loadAdditionalFullEdges(edgeManifestUrl, names, display))
+    void loadAdditionalFullEdges(edgeManifestUrl, names, displayEdges)
       .then(edges => { reveal.setEdges(edges); surface.dataset.edgeState = 'detail-ready' })
       .catch(error => { names.forEach(name => fullEdgesRequested.delete(name)); surface.dataset.edgeState = 'detail-error'; console.warn('Progressive detail edges unavailable', error) })
   }
@@ -375,7 +366,7 @@ export async function createVehicleViewer({ surface, modelUrl, spec, shotsFile, 
       surface.dataset.toneMapping = 'ACESFilmic'
       surface.dataset.paint = '#8B1D23'
       onProgress(1)
-      void loadDisplayEdgesAfterPaint()
+      surface.dataset.edgeState = 'display-ready'
     }
     animationFrame = requestAnimationFrame(render)
   }

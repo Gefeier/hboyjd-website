@@ -21,6 +21,7 @@ interface RevealPart {
   detailMaterial: LineMaterial
   sweepLine: THREE.Line
   edgeGeometry: LineSegmentsGeometry
+  edgeLines: LineSegments2
   detailGeometry: LineSegmentsGeometry
   worldMin: THREE.Vector3
   worldMax: THREE.Vector3
@@ -57,6 +58,25 @@ export async function loadDisplayEdges(spec: PartsSpec, manifestUrl: string, inc
   const response = await fetch(manifestUrl)
   if (!response.ok) throw new Error(`边线 manifest 加载失败：HTTP ${response.status}`)
   const manifest = await response.json()
+  if (!includeFull && typeof DecompressionStream !== 'undefined') {
+    try {
+      const packed = await fetch(new URL('display-v1.bin.gz', manifestUrl))
+      if (!packed.ok || !packed.body) throw new Error('Display bundle unavailable')
+      const bytes = await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+      const result = new Map<string, EdgeBundle>()
+      let offset = 0
+      for (const part of manifest.parts) {
+        const file = part.files.display
+        if (file.bytes !== file.segments * 24) throw new Error('Invalid edge manifest')
+        result.set(part.name, { display: bytes.slice(offset, offset + file.bytes), full: new ArrayBuffer(0) })
+        offset += file.bytes
+      }
+      if (bytes.byteLength !== offset || Object.keys(spec.explode.parts).some(name => !result.has(name))) throw new Error('Incomplete display bundle')
+      return result
+    } catch {
+      // Old or incomplete cache entries can use the individual manifest files.
+    }
+  }
   const entries = await Promise.all(Object.keys(spec.explode.parts).map(async name => {
     const part = manifest.parts.find((item: { name: string }) => item.name === name)
     const displayFile = part?.files?.display
@@ -192,6 +212,7 @@ export class PartRevealManager {
         detailMaterial,
         sweepLine,
         edgeGeometry,
+        edgeLines,
         detailGeometry,
         worldMin: bounds.min.clone(),
         worldMax: bounds.max.clone(),
@@ -212,9 +233,11 @@ export class PartRevealManager {
       const part = this.parts.get(name)
       if (!part) continue
       const fullPositions = new Float32Array(edgeData.full)
-      const displayPositions = new Float32Array(edgeData.display)
-      part.edgeGeometry.setPositions(fullPositions.length ? fullPositions : [0, 0, 0, 0, 0, 0])
-      part.detailGeometry.setPositions(displayPositions.length ? displayPositions : [0, 0, 0, 0, 0, 0])
+      const geometry = new LineSegmentsGeometry()
+      geometry.setPositions(fullPositions.length ? fullPositions : [0, 0, 0, 0, 0, 0])
+      part.edgeLines.geometry = geometry
+      part.edgeGeometry.dispose()
+      part.edgeGeometry = geometry
       part.fullEdgeCount = edgeData.full.byteLength / 24
       part.edgeCount = edgeData.display.byteLength / 24
     }
